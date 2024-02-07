@@ -19,7 +19,7 @@ Now, we also prepare the input_output directories by executing
 ```
 bash cp_ws_to_signal_dir.sh ../input_output_2022preEE/
 bash cp_ws_to_signal_dir.sh ../input_output_2022postEE/
-``
+```
 This puts the workspaces (three per process and three per Higgs boson mass) into one single `ws_signal` directory in `../input_output_2022<era>/
 
 ## Background
