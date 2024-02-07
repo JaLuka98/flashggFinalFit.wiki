@@ -2,7 +2,16 @@ Current status: No in/out splitting, but that is the only thing missing. We incl
 
 ## Tree2WS
 
+We describe the commands to convert the merged root NTuples from HiggsDNA into workspaces in this section.
+
 ### Data
+
+```
+mkdir ../input_output_2022
+python trees2ws_data.py --inputConfig config_2022.py --inputTreeFile <path_to_allData_2022.root> --outputWSDir ../input_output_2022/
+mv ../input_output_2022/ws/allData_2022.root ../input_output_2022/ws/allData.root
+```
+Replace `<path_to_allData_2022.root>` with the appropriate path to the completely merged root file (result of `prepare_output_file.py` from the HiggsDNA postprocessing steps.
 
 ### MC
 
@@ -23,6 +32,14 @@ bash cp_ws_to_signal_dir.sh ../input_output_2022postEE/
 This puts the workspaces (three per process and three per Higgs boson mass) into one single `ws_signal` directory in `../input_output_2022<era>/
 
 ## Background
+
+NB: Please do not forget that the Background step is not fully pythonised yet, so you have to `make` before you can use it.
+
+Run the background fTests to determine the set of functions that enter the envelope (plus the nominal best fit) on the data sidebands using
+```
+python RunBackgroundScripts.py --inputConfig config_2022.py --mode fTestParallel
+```
+You can check the plots in `outdir_earlyAnalysis` to see if they make sense.
 
 ## Signal
 
