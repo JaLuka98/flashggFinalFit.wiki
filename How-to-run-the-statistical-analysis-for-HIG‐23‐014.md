@@ -13,6 +13,12 @@ mv ../input_output_2022/ws/allData_2022.root ../input_output_2022/ws/allData.roo
 ```
 Replace `<path_to_allData_2022.root>` with the appropriate path to the completely merged root file (result of `prepare_output_file.py` from the HiggsDNA postprocessing steps.
 
+NOTE: This needs to be finalised, but we should probably split the data into the years 2022preEE and 2022postEE as well. Quickcopy these commands here, organise later
+
+python trees2ws_data.py --inputConfig config_2022.py --inputTreeFile /.automount/net_rw/net__scratch_cms3a/spaeh/private/PhD/analyses/early_Run3_Hgg/HiggsDNA/earlyRun3_production_v13/data/earlyRun3_NTuples_Jan24_v13_data/preEE/root/Data/allData_2022.root --outputWSDir ../input_output_2022Data/ws_2022preEE/
+
+python trees2ws_data.py --inputConfig config_2022.py --inputTreeFile /.automount/net_rw/net__scratch_cms3a/spaeh/private/PhD/analyses/early_Run3_Hgg/HiggsDNA/earlyRun3_production_v13/data/earlyRun3_NTuples_Jan24_v13_data/postEE/root/Data/allData_2022.root --outputWSDir ../input_output_2022Data/ws_2022postEE
+
 ### MC
 
 Execute
