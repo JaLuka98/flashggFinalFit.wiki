@@ -49,14 +49,22 @@ You can check the plots in `outdir_earlyAnalysis` to see if they make sense.
 
 ## Signal
 
+Run the following steps in succession to build the signal models.
+
+```
 python RunSignalScripts.py --inputConfig config_2022preEE.py --mode fTest --modeOpts "--doPlots"
 python RunSignalScripts.py --inputConfig config_2022postEE.py --mode fTest --modeOpts "--doPlots"
+```
 
+```
 python RunSignalScripts.py --inputConfig config_2022preEE.py --mode calcPhotonSyst
 python RunSignalScripts.py --inputConfig config_2022postEE.py --mode calcPhotonSyst
+```
 
+```
 python RunSignalScripts.py --inputConfig config_2022preEE.py --mode signalFit --groupSignalFitJobsByCat --modeOpts "--doPlots"
 python RunSignalScripts.py --inputConfig config_2022postEE.py --mode signalFit --groupSignalFitJobsByCat --modeOpts "--doPlots"
+```
 
 ```
 python RunPackager.py --cats auto --exts earlyAnalysis_2022preEE,earlyAnalysis_2022postEE --mergeYears --inputWSDir ../input_output_2022preEE/ws_signal/
