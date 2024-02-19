@@ -62,9 +62,10 @@ python RunPackager.py --cats auto --exts earlyAnalysis_2022preEE,earlyAnalysis_2
 
 ## Datacard
 
-python RunYields.py --inputWSDirMap 2022preEE=../input_output_2022preEE/ws_signal,2022postEE=../input_output_2022postEE/ws_signal --cats auto --procs auto -ics --batch local --ext earlyAnalysis --skipZeroes
-
+```
+python RunYields.py --inputWSDirMap 2022preEE=../input_output_2022preEE/ws_signal,2022postEE=../input_output_2022postEE/ws_signal --cats auto --procs auto --doSystematics --batch local --ext earlyAnalysis --skipZeroes
 python makeDatacard.py --years 2022preEE,2022postEE --ext earlyAnalysis --prune --pruneThreshold 0.0001 --doSystematics --doMCStatUncertainty
+```
 
 ## Combine
 
