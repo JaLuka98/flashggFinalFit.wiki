@@ -99,6 +99,11 @@ combineTool.py -M Impacts -d Datacard_mu_inclusive_wsyst.root -m 125 --doInitial
 
 ```
 combineTool.py -M Impacts -d Datacard_mu_inclusive_wsyst.root -m 125 --robustFit 1 --doFits -t -1 --setParameters r=1 --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
-``
+```
+
+```
+combineTool.py -M Impacts -d Datacard_mu_inclusive_wsyst.root -m 125 -o impacts.json
+plotImpacts.py -i impacts.json -o impacts
+```
 
 ## Plotting and checks
