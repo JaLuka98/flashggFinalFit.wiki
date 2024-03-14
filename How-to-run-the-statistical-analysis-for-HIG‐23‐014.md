@@ -87,19 +87,19 @@ Note that you might need to manually rename some paths in the datacard depending
 ### Performing the actual final fit
 
 ```
-python RunText2Workspace.py --mode mu_inclusive_wsyst --batch local
+python RunText2Workspace.py --mode mu_fiducial --batch local
 ```
 
 ```
-python RunFits.py --inputJson inputs.json --mode mu_inclusive_wsyst --batch condor
+python RunFits.py --inputJson inputs.json --mode mu_fiducial --batch condor
 ```
 
 ```
-python CollectFits.py --inputJson inputs.json --mode mu_inclusive_wsyst
+python CollectFits.py --inputJson inputs.json --mode mu_fiducial
 ```
 
 ```
-plot1DScan.py runFits_mu_inclusive_wsyst/profile1D_syst_r.root --y-cut 20 --y-max 20 --output r_statsyst --POI r --translate ../Plots/pois_mu.json --main-label "Expected" --main-color 1 --others runFits_mu_inclusive_wsyst/profile1D_statonly_r.root:"Stat only":2 --logo-sub "Work in Progress"
+plot1DScan.py runFits_mu_fiducial/profile1D_syst_r.root --y-cut 20 --y-max 20 --output r_statsyst --POI r --translate ../Plots/pois_mu.json --main-label "Expected" --main-color 1 --others runFits_mu_fiducial/profile1D_statonly_r.root:"Stat only":2 --logo-sub "Work in Progress"
 ```
 
 ### Impacts
