@@ -55,10 +55,12 @@ python RunSignalScripts.py --inputConfig config_2022preEE.py --mode calcPhotonSy
 python RunSignalScripts.py --inputConfig config_2022postEE.py --mode calcPhotonSyst
 ```
 
+Run the final step of the signal modelling itself:
 ```
-python RunSignalScripts.py --inputConfig config_2022preEE.py --mode signalFit --groupSignalFitJobsByCat --modeOpts "--doPlots"
-python RunSignalScripts.py --inputConfig config_2022postEE.py --mode signalFit --groupSignalFitJobsByCat --modeOpts "--doPlots"
+python RunSignalScripts.py --inputConfig config_2022preEE.py --mode signalFit --modeOpts "--doPlots"
+python RunSignalScripts.py --inputConfig config_2022postEE.py --mode signalFit --modeOpts "--doPlots"
 ```
+Note that this might submit a lot of condor jobs (separately for process x category). You can avoid this by specifying `--groupSignalFitJobsByCat`, this will submit only process-inclusive job per category but this can take longer (obviously).
 
 ```
 python RunPackager.py --cats auto --exts earlyAnalysis_2022preEE,earlyAnalysis_2022postEE --mergeYears --inputWSDir ../input_output_2022preEE/ws_signal/
