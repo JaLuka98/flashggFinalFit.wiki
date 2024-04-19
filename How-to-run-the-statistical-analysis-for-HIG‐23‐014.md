@@ -108,15 +108,15 @@ plot1DScan.py runFits_mu_fiducial/profile1D_syst_r.root --y-cut 20 --y-max 20 --
 ### Impacts
 
 ```
-combineTool.py -M Impacts -d Datacard_mu_fiducial.root -m 125 --doInitialFit --robustFit 1 -t -1 --setParameters r=1 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
+combineTool.py -M Impacts -d Datacard_mu_fiducial.root -m 125.38 --doInitialFit --robustFit 1 -t -1 --setParameters r=1 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
 ```
 
 ```
-combineTool.py -M Impacts -d Datacard_mu_fiducial.root -m 125 --robustFit 1 --doFits -t -1 --setParameters r=1 --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
+combineTool.py -M Impacts -d Datacard_mu_fiducial.root -m 125.38 --robustFit 1 --doFits -t -1 --setParameters r=1 --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
 ```
 
 ```
-combineTool.py -M Impacts -d Datacard_mu_fiducial.root -m 125 -o impacts.json
+combineTool.py -M Impacts -d Datacard_mu_fiducial.root -m 125.38 -o impacts.json
 plotImpacts.py -i impacts.json -o impacts
 ```
 
