@@ -82,7 +82,7 @@ bash prepareTheDirectory.sh
 ```
 to copy the models over.
 
-Note that you might need to manually rename some paths in the datacard depending on the settings of the year 2022. In the current setup, consider making the following changes:
+Note that you might need to manually rename some paths in the datacard depending on the settings of the year 2022. In the current setup, this should not be necessary, but if fits do not run properly, consider the following:
 - Add 2022 to the background shapes, should be: 2022_13TeV_bkgshape
 - Uncapitalise Scales and Smearing nuisance parameters
 - pdfindex_best_resolution_13TeV --> pdfindex_best_resolution_2022_13TeV (similar for other pdfindices)
