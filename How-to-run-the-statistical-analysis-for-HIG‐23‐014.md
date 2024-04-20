@@ -90,7 +90,7 @@ Note that you might need to manually rename some paths in the datacard depending
 ### Performing the actual final fit
 
 ```
-python RunText2Workspace.py --mode mu_fiducial --batch local
+python RunText2Workspace.py --mode mu_fiducial --common_opts "-m 125.38 higgsMassRange=122,128" --batch local
 ```
 
 ```
