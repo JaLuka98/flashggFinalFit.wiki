@@ -119,7 +119,8 @@ combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --robustFit 
 
 ```
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 -o impacts.json
-plotImpacts.py -i impacts.json -o impacts
+python ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH
+plotImpacts.py -i impacts_corrected.json -o impacts
 ```
 
 ## Plotting and checks
