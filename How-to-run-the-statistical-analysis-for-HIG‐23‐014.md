@@ -1,5 +1,3 @@
-Current status: No in/out splitting, but that is the only thing missing. We include preEE/postEE and all mass points with many systematics!
-
 ## Tree2WS
 
 We describe the commands to convert the merged root NTuples from HiggsDNA into workspaces in this section.
@@ -129,3 +127,9 @@ plotImpacts.py -i impacts_corrected.json -o impacts
 ```
 
 ## Plotting and checks
+
+There are some helpful scripts in the `Plots` directory. For example, to make the classical S+B plots, one can use
+
+```
+python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext _2022 --translateCats cats.json
+```
