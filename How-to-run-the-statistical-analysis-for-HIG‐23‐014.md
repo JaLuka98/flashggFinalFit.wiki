@@ -13,13 +13,14 @@ Replace `<path_to_allData_2022.root>` with the appropriate path to the completel
 
 ### MC
 
+Make sure that the pdfWeights are commented out in your `config_2022.py`, otherwise the memory fills up, which the script cannot deal with at the moment. No worries, we will add the yield variations due to the pdfWeights manually to the datacard later, computing them from the parquet files alone.
+
 Execute
 ```
-source run_tree2ws_earlyAnalysis.sh <path_to_root_dir_of_HiggsDNA_output>
+python faster_tree2ws.py <path_to_root_dir_of_HiggsDNA_output>
 ```
-to run the tree2ws step for MC sequentially (might take a few minutes, but everything is done for you here).
-Please give the path to the `root` directory, created as a result of using the [prepare_output_file.py](https://gitlab.cern.ch/HiggsDNA-project/HiggsDNA/-/blob/master/scripts/prepare_output_file.py?ref_type=heads) routine from HiggsDNA, as a command-line argument to the bash script.
-In JLS case, this would be `/net/scratch_cms3a/spaeh/private/PhD/analyses/early_Run3_Hgg/HiggsDNA/earlyRun3_production_v13/signal/earlyRun3_NTuples_Jan24_v13_signal_wSFs/root/`, for example.
+to run the tree2ws step for MC in parallel (might take a few minutes, but everything is done for you here).
+Please give the path to the `root` directory, created as a result of using the [prepare_output_file.py](https://gitlab.cern.ch/HiggsDNA-project/HiggsDNA/-/blob/master/scripts/prepare_output_file.py?ref_type=heads) routine from HiggsDNA, as a command-line argument to the python script.
 Note that the path should contain the trailing slash.
 
 Now, we also prepare the input_output directories by executing
@@ -79,6 +80,8 @@ This is **NOT RECOMMENDED** for the inclusive result.
 
 ## Combine
 
+### Preparation
+
 Start with
 ```
 bash prepareTheDirectory.sh
@@ -90,11 +93,15 @@ Note that you might need to manually rename some paths in the datacard depending
 - Uncapitalise Scales and Smearing nuisance parameters
 - pdfindex_best_resolution_13TeV --> pdfindex_best_resolution_2022_13TeV (similar for other pdfindices)
 
-### Performing the actual final fit
+Before converting the datacard to a workspace, insert the pdfWeights calculated from the merged parquet files, c.f. https://gitlab.cern.ch/HiggsDNA-project/HiggsDNA/-/tree/add_syst_helper?ref_type=heads.
+
+Finally, convert the datacard into a workspace:
 
 ```
 python RunText2Workspace.py --mode mu_fiducial --common_opts "-m 125.38 higgsMassRange=122,128" --batch local
 ```
+
+### Performing the actual final fit
 
 ```
 python RunFits.py --inputJson inputs.json --mode mu_fiducial --batch condor
