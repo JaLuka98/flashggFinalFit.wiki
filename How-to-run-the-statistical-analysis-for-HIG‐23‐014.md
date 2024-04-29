@@ -117,7 +117,7 @@ plot1DScan.py runFits_mu_fiducial/profile1D_syst_r.root --y-cut 20 --y-max 20 --
 
 ### Impacts
 
-It is best to make the impacts in a separate directory to avoid polluting the `Combine` directory directly, so do `mkdir impacts` and `cd` in there.
+It is best to make the impacts in a separate directory to avoid polluting the `Combine` directory directly, so do `mkdir impacts` (or any other name that you deem suitable) and `cd` in there.
 
 ```
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --doInitialFit --robustFit 1 -t -1 --setParameters r=1 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
@@ -140,3 +140,28 @@ There are some helpful scripts in the `Plots` directory. For example, to make th
 ```
 python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext _2022 --translateCats cats.json
 ```
+
+## Unblinding
+
+The unblinding in HIG PAG proceeds in three stages, see https://twiki.cern.ch/twiki/bin/viewauth/CMS/HiggsWG#Unblinding_Stages for more information.
+
+### Stage 1
+
+Stage 1 consists of unblinded impacts and Goodness-of-fit tests.
+
+#### Unblinded impacts
+
+To run the unblinded impacts, instead of fitting an Asimov dataset, one should fit to the data. We can proceed in a new directory with slightly changed commands to produce these impacts: `mkdir impacts_unblinded` and `cd impacts_unblinded`. Then, run:
+
+```
+combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --doInitialFit --robustFit 1 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
+combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --robustFit 1 --doFits --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
+combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 -o impacts.json
+python ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH
+plotImpacts.py -i impacts_corrected.json --blind -o impacts_unblinded
+```
+
+Note that "unblinded" in this context means that the real data is used to generate the impacts but the POI still remains blinded at this stage, as indicated by `--blind` in the arguments to `plotImpacts.py`. We are careful and do not display the technically accessible POI at this stage.
+
+#### Goodness-of-fit test (GOF)
+
