@@ -103,6 +103,10 @@ python RunText2Workspace.py --mode mu_fiducial --common_opts "-m 125.38 higgsMas
 
 ### Performing the actual final fit
 
+Note that we fix the Higgs mass to the best CMS value of 125.38. It is not floating in the fits. 
+
+TODO: change the commands based on this. 
+
 ```
 python RunFits.py --inputJson inputs.json --mode mu_fiducial --batch condor
 ```
@@ -170,23 +174,23 @@ Again, we create a new directory to avoid polluting the main directory. Do `mdki
 Perform an initial fit to the unblinded data, but do not display the POI. However, the POI is left floating and the best-fit test statistic for the saturated model is computed.
 
 ```
-combine -M GoodnessOfFit ../Datacard_mu_fiducial.root --algo saturated -m 125.38 -n .goodnessOfFit_data
+combine -M GoodnessOfFit ../Datacard_mu_fiducial.root --algo saturated -m 125.38 --freezeParameters MH -n .goodnessOfFit_data
 ```
 
 Then, run the toys from a background-only Asimov dataset.
 
 ```
-combine ../Datacard_mu_fiducial.root --algo saturated -t 1000 -M GoodnessOfFit -m 125.38 -s -1 --toysFrequentist -n .goodnessOfFit_toys
+combine ../Datacard_mu_fiducial.root --algo saturated -t 1000 -M GoodnessOfFit -m 125.38 --freezeParameters MH -s -1 --toysFrequentist -n .goodnessOfFit_toys
 ```
 
-This can take a very long time for a complex model. You can also send the jobs to htcondor by calling `combineTool.py -M GoodnessOfFit ../Datacard_mu_fiducial.root --algo saturated -m 125.38 -t 1000 -s -1 --job-mode condor --task-name gof_test -n .goodnessOfFit_toys`. Note that this somehow does not work properly at the moment and you have to manually edit the htcondor sh script by specifying something like
+This can take a very long time for a complex model. You can also send the jobs to htcondor by calling `combineTool.py -M GoodnessOfFit ../Datacard_mu_fiducial.root --algo saturated -m 125.38 --freezeParameters MH -t 1000 -s -1 --job-mode condor --task-name gof_test -n .goodnessOfFit_toys`. Note that this somehow does not work properly at the moment and you have to manually edit the htcondor sh script by specifying something like
 
 ```
 # Assuming each job handles 10 toys if the total number is 1000 and there are 100 jobs
 toy_start=$(( $1 * 10 ))
 toy_end=$(( $toy_start + 99 ))
 
-combine ../Datacard_mu_fiducial.root --algo saturated -t 10 -M GoodnessOfFit -m 125.38 -s $toy_start --toysFrequentist -n .goodnessOfFit_toys${1}
+combine ../Datacard_mu_fiducial.root --algo saturated -t 10 -M GoodnessOfFit -m 125.38 --freezeParameters MH -s $toy_start --toysFrequentist -n .goodnessOfFit_toys${1}
 ```
 
 at the end and edit the queue number in the sub file.
