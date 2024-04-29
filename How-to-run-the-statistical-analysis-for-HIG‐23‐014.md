@@ -165,21 +165,44 @@ Note that "unblinded" in this context means that the real data is used to genera
 
 #### Goodness-of-fit test (GOF)
 
-ROODATAHIST??? TODO
-
 Again, we create a new directory to avoid polluting the main directory. Do `mdkir gof` and `cd` in that bad boi.
 
-```
-combine -M GoodnessOfFit datacard_part1_binned.root --algo saturated -m 125 --freezeParameters MH -n .goodnessOfFit_data
-```
+Perform an initial fit to the unblinded data, but do not display the POI. However, the POI is left floating and the best-fit test statistic for the saturated model is computed.
 
 ```
-combine -M GoodnessOfFit datacard_part1_binned.root --algo saturated -m 125 --freezeParameters MH -n .goodnessOfFit_toys -t 1000
+combine -M GoodnessOfFit ../Datacard_mu_fiducial.root --algo saturated -m 125.38 -n .goodnessOfFit_data
 ```
 
-Then, collect the toys to a JSON and plot your results:
+Then, run the toys from a background-only Asimov dataset.
 
 ```
-combineTool.py -M CollectGoodnessOfFit --input higgsCombine.goodnessOfFit_data.GoodnessOfFit.mH125.root higgsCombine.goodnessOfFit_toys.GoodnessOfFit.mH125.123456.root -m 125.0 -o gof.json
-plotGof.py gof.json --statistic saturated --mass 125.0 -o part2_gof
+combine ../Datacard_mu_fiducial.root --algo saturated -t 1000 -M GoodnessOfFit -m 125.38 -s -1 --toysFrequentist -n .goodnessOfFit_toys
 ```
+
+This can take a very long time for a complex model. You can also send the jobs to htcondor by calling `combineTool.py -M GoodnessOfFit ../Datacard_mu_fiducial.root --algo saturated -m 125.38 -t 1000 -s -1 --job-mode condor --task-name gof_test -n .goodnessOfFit_toys`. Note that this somehow does not work properly at the moment and you have to manually edit the htcondor sh script by specifying something like
+
+```
+# Assuming each job handles 10 toys if the total number is 1000 and there are 100 jobs
+toy_start=$(( $1 * 10 ))
+toy_end=$(( $toy_start + 99 ))
+
+combine ../Datacard_mu_fiducial.root --algo saturated -t 10 -M GoodnessOfFit -m 125.38 -s $toy_start --toysFrequentist -n .goodnessOfFit_toys${1}
+```
+
+at the end and edit the queue number in the sub file.
+
+You most likely do not worry about `RooSimultaneousOpt: number of channel masks must equal number of channels` during the fits.
+
+Then, when all the fits are done, collect the toys to a JSON.
+
+```
+combineTool.py -M CollectGoodnessOfFit --input higgsCombine.goodnessOfFit_data.GoodnessOfFit.mH125.38.root higgsCombine.goodnessOfFit_toys* -m 125.38 -o gof.json
+```
+
+and plot them.
+
+```
+plotGof.py gof.json --statistic saturated --mass <xxx> -o inclusive_fiducial_gof
+```
+
+Fill in the dummy value of the mass of <xxx> manually from the JSON (second line), it does not always seem to be exactly 125.38 due to some numerical precision issues.
