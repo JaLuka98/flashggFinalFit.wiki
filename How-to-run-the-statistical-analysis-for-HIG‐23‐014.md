@@ -165,3 +165,21 @@ Note that "unblinded" in this context means that the real data is used to genera
 
 #### Goodness-of-fit test (GOF)
 
+ROODATAHIST??? TODO
+
+Again, we create a new directory to avoid polluting the main directory. Do `mdkir gof` and `cd` in that bad boi.
+
+```
+combine -M GoodnessOfFit datacard_part1_binned.root --algo saturated -m 125 --freezeParameters MH -n .goodnessOfFit_data
+```
+
+```
+combine -M GoodnessOfFit datacard_part1_binned.root --algo saturated -m 125 --freezeParameters MH -n .goodnessOfFit_toys -t 1000
+```
+
+Then, collect the toys to a JSON and plot your results:
+
+```
+combineTool.py -M CollectGoodnessOfFit --input higgsCombine.goodnessOfFit_data.GoodnessOfFit.mH125.root higgsCombine.goodnessOfFit_toys.GoodnessOfFit.mH125.123456.root -m 125.0 -o gof.json
+plotGof.py gof.json --statistic saturated --mass 125.0 -o part2_gof
+```
