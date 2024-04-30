@@ -133,7 +133,7 @@ combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --robustFit 
 
 ```
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 -o impacts.json
-python ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH
+python ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
 plotImpacts.py -i impacts_corrected.json -o impacts
 ```
 
@@ -161,7 +161,7 @@ To run the unblinded impacts, instead of fitting an Asimov dataset, one should f
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --doInitialFit --robustFit 1 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --robustFit 1 --doFits --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH -o impacts.json
-python ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH
+python ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
 plotImpacts.py -i impacts_corrected.json --blind -o impacts_unblinded
 ```
 
