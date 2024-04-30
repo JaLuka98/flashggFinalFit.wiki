@@ -167,6 +167,8 @@ plotImpacts.py -i impacts_corrected.json --blind -o impacts_unblinded
 
 Note that "unblinded" in this context means that the real data is used to generate the impacts but the POI still remains blinded at this stage, as indicated by `--blind` in the arguments to `plotImpacts.py`. We are careful and do not display the technically accessible POI at this stage.
 
+If you want to also have the blue pulls (the "correct" CMS definition) on the plot, run the last command in Combine v9 (11_3_X).
+
 #### Goodness-of-fit test (GOF)
 
 Again, we create a new directory to avoid polluting the main directory. Do `mdkir gof` and `cd` in that bad boi.
