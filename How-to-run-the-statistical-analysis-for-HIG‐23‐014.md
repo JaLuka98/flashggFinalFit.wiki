@@ -212,3 +212,10 @@ plotGof.py gof.json --statistic saturated --mass <xxx> -o inclusive_fiducial_gof
 ```
 
 Fill in the dummy value of the mass of <xxx> manually from the JSON (second line), it does not always seem to be exactly 125.38 due to some numerical precision issues.
+
+
+## Stage 3
+
+```
+python CollectFits.py --inputJson inputs.json --mode mu_fiducial_observed --doObserved
+```
