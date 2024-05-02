@@ -216,6 +216,9 @@ Fill in the dummy value of the mass of <xxx> manually from the JSON (second line
 
 ## Stage 3
 
+What about saving the snapshot? TODO!
+
 ```
+python RunFits.py --inputJson inputs.json --mode mu_fiducial_observed --batch condor --doObserved
 python CollectFits.py --inputJson inputs.json --mode mu_fiducial_observed --doObserved
 ```
