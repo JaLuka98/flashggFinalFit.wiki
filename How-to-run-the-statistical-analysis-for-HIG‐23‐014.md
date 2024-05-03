@@ -222,3 +222,8 @@ What about saving the snapshot? TODO!
 python RunFits.py --inputJson inputs.json --mode mu_fiducial_observed --batch condor --doObserved
 python CollectFits.py --inputJson inputs.json --mode mu_fiducial_observed --doObserved
 ```
+
+Finally, you can plot the stat+syst vs the statonly scan also for the fit to the observed data:
+```
+plot1DScan.py runFits_mu_fiducial/profile1D_syst_fixedMH_obs_r.root --y-cut 15 --y-max 15 --output r_statsyst_obs --POI r --translate ../Plots/pois_mu.json --main-label "Observed (stat+syst)" --main-color 1 --others runFits_mu_fiducial/profile1D_statonly_fixedMH_obs_r.root:"Stat only":2 --logo-sub "Internal"
+```
