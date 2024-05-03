@@ -72,9 +72,11 @@ python RunPackager.py --cats auto --exts earlyAnalysis_<variable>_2022preEE,earl
 ## Datacard
 
 ```
-python RunYields.py --inputWSDirMap 2022preEE=../input_output_<variable>_2022preEE/ws_signal,2022postEE=../input_output_<variable>_2022postEE/ws_signal --cats auto --procs auto --doSystematics --batch local --ext earlyAnalysis_<variable> --mergeYears --skipZeroes
+python RunYields.py --inputWSDirMap 2022preEE=../input_output_<variable>_2022preEE/ws_signal,2022postEE=../input_output_<variable>_2022postEE/ws_signal --cats auto --procs auto --doSystematics --batch local --ext earlyAnalysis_<variable> --sigModelWSDir ./Models_<variable>/signal --bkgModelWSDir ./Models_<variable>/background --mergeYears --skipZeroes --ignore-warnings
 python makeDatacard.py --years 2022preEE,2022postEE --ext earlyAnalysis_<variable> --prune --pruneThreshold 0.001 --doSystematics --doMCStatUncertainty --output Datacard_<variable>
 ```
+
+Note, run `--ignore-warnings` only in case of sparse bins with no out-of-fiducial phase space events.
 
 ## Combine
 
@@ -91,7 +93,7 @@ Before converting the datacard to a workspace, insert the pdfWeights calculated 
 Finally, convert the datacard into a workspace:
 
 ```
-python RunText2Workspace.py --mode differential_<variable> --common_opts "-m 125.38 higgsMassRange=122,128" --batch local
+python RunText2Workspace.py --mode differential_<variable> --common_opts "-m 125.38 higgsMassRange=122,128" --batch local --ext _<variable>
 ```
 
 ---
