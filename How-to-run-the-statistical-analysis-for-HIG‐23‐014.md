@@ -252,7 +252,7 @@ combine -M MultiDimFit Datacard_mu_fiducial.root -m 125.38 -n TEST --cminDefault
 combine -M MultiDimFit higgsCombineTEST.MultiDimFit.mH125.38.root -m 125.38 --cminDefaultMinimizerStrategy=0 --algo grid --points 30 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH,allConstrainedNuisances --floatOtherPOIs 1 --snapshotName "MultiDimFit" -w w
 
 python plot1DScan.py higgsCombineTEST.MultiDimFit.mH125.38.root --others 'higgsCombineTest.MultiDimFit.mH125.38.root:stat-only:2' -o scan --POI r
-``
+```
 
 ### S+B unblinded plots
 
