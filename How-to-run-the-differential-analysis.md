@@ -21,7 +21,7 @@ Make sure that the pdfWeights are commented out in your `config_2022_<variable>.
 
 Execute
 ```
-python faster_tree2ws.py <path_to_root_dir_of_HiggsDNA_output>
+python faster_tree2ws.py <variable> <path_to_root_dir_of_HiggsDNA_output>
 ```
 to run the tree2ws step for MC in parallel (might take a few minutes, but everything is done for you here).
 Please give the path to the `root` directory, created as a result of using the [prepare_output_file.py](https://gitlab.cern.ch/HiggsDNA-project/HiggsDNA/-/blob/master/scripts/prepare_output_file.py?ref_type=heads) routine from HiggsDNA, as a command-line argument to the python script.
@@ -93,7 +93,7 @@ Before converting the datacard to a workspace, insert the pdfWeights calculated 
 Finally, convert the datacard into a workspace:
 
 ```
-python RunText2Workspace.py --mode differential_<variable> --common_opts "-m 125.38 higgsMassRange=122,128" --batch local --ext _<variable>
+python RunText2Workspace.py --mode differential_<gen_variable> --common_opts "-m 125.38 higgsMassRange=122,128" --batch local --ext <variable>
 ```
 
 ---
