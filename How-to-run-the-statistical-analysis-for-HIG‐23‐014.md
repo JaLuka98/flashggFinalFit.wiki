@@ -242,13 +242,50 @@ python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root
 
 ## Stage 3
 
-What about saving the snapshot? TODO!
+### Extracting the observed best-fit POI
+
+In this substep, we want to produce a likelihood scan showing the best-fit POI both for stat-only and stat+syst. Special care is needed when performing stat-only fits to observed data: You want the likelihood to have the minimum at the same point, so you have the extract the best-fit nuisances (which are not necessarily one unlike in the Asimov fit) and save them to a snapshot. This snapshot is loaded and in a second fit, the constrained nuisances are completely frozen to these best fit values, reducing the uncertainty (stat-only or "unconstrained nuisances only) result.
 
 ```
-python RunFits.py --inputJson inputs.json --mode mu_fiducial_observed --batch condor --doObserved
-python CollectFits.py --inputJson inputs.json --mode mu_fiducial_observed --doObserved
+combine -M MultiDimFit Datacard_mu_fiducial.root -m 125.38 -n TEST --cminDefaultMinimizerStrategy=0 --algo grid --points 30 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH --floatOtherPOIs 1 --saveWorkspace --saveSpecifiedIndex pdfindex_best_resolution_2022_13TeV,pdfindex_medium_resolution_2022_13TeV,pdfindex_worst_resolution_2022_13TeV
+
+combine -M MultiDimFit higgsCombineTEST.MultiDimFit.mH125.38.root -m 125.38 --cminDefaultMinimizerStrategy=0 --algo grid --points 30 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH,allConstrainedNuisances --floatOtherPOIs 1 --snapshotName "MultiDimFit" -w w
+
+python plot1DScan.py higgsCombineTEST.MultiDimFit.mH125.38.root --others 'higgsCombineTest.MultiDimFit.mH125.38.root:stat-only:2' -o scan --POI r
+``
+
+### S+B unblinded plots
+
+Unblinded with toys (bands) and s+b fit:
+
+Make new toys:
+
+```
+python makeToys.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --nToys 1000 --POIs r --batch condor --queue workday
 ```
 
+To plot without bands but with postfit, run:
+
+```
+python makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json
+```
+
+To plot with bands, run:
+
+```
+python makeSplusBModelPlot.py](http://makesplusbmodelplot.py/) -inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --saveToyYields
+```
+
+Then, you can just load the saved yields whenever you want to do it again. In particular, you can also make plots summed over categories (unweighted/weighted):
+
+```
+python makeSplusBModelPlot.py](http://makesplusbmodelplot.py/) --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --loadToyYields ./SplusBModels2022_obs/toyYields_CMS_hgg_mass.pkl --doSumCategories --doCatWeights --saveWeights
+```
+
+
+-----------
+Outdated
+-----------
 Finally, you can plot the stat+syst vs the statonly scan also for the fit to the observed data:
 ```
 plot1DScan.py runFits_mu_fiducial/profile1D_syst_fixedMH_obs_r.root --y-cut 15 --y-max 15 --output r_statsyst_obs --POI r --translate ../Plots/pois_mu.json --main-label "Observed (stat+syst)" --main-color 1 --others runFits_mu_fiducial/profile1D_statonly_fixedMH_obs_r.root:"Stat only":2 --logo-sub "Internal"
