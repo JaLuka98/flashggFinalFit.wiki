@@ -88,9 +88,7 @@ bash prepareTheDirectory.sh <variable>
 ```
 to copy the models over.
 
-Before converting the datacard to a workspace, insert the pdfWeights calculated from the merged parquet files, c.f. https://gitlab.cern.ch/HiggsDNA-project/HiggsDNA/-/tree/add_syst_helper?ref_type=heads.
-
-Finally, convert the datacard into a workspace:
+Convert the datacard into a workspace:
 
 ```
 python RunText2Workspace.py --mode differential_<gen_variable> --common_opts "-m 125.38 higgsMassRange=122,128" --batch local --ext <variable>
