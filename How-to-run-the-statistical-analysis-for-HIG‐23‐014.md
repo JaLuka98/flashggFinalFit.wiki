@@ -273,13 +273,13 @@ python makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgs
 To plot with bands, run:
 
 ```
-python makeSplusBModelPlot.py](http://makesplusbmodelplot.py/) -inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --saveToyYields
+python makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --saveToyYields
 ```
 
 Then, you can just load the saved yields whenever you want to do it again. In particular, you can also make plots summed over categories (unweighted/weighted):
 
 ```
-python makeSplusBModelPlot.py](http://makesplusbmodelplot.py/) --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --loadToyYields ./SplusBModels2022_obs/toyYields_CMS_hgg_mass.pkl --doSumCategories --doCatWeights --saveWeights
+python makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --loadToyYields ./SplusBModels2022_obs/toyYields_CMS_hgg_mass.pkl --doSumCategories --doCatWeights --saveWeights
 ```
 
 
