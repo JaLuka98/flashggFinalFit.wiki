@@ -213,6 +213,32 @@ plotGof.py gof.json --statistic saturated --mass <xxx> -o inclusive_fiducial_gof
 
 Fill in the dummy value of the mass of <xxx> manually from the JSON (second line), it does not always seem to be exactly 125.38 due to some numerical precision issues.
 
+## Stage 2
+
+Stage 2 consists of pre-fit b-only plots, but with unblinded signal window around the nominal Higgs boson mass.
+
+You can produce a very simple plot like so.
+```
+python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext 2022 --blindingRegion 125,125 --translateCats cats.json
+```
+Note how we unblind the signal region by setting the width of the `blindingRegion` to zero. **DO NOT** run with `--unblind` in Stage 2 of the unblinding as this performs a s+b-fit to the data, which you are not allowed to do now, that is reserved for stage 3.
+This plot does not have any background uncertainty bands. If you want to plot them, too, you need to run toys.
+
+To do this, run
+```
+python makeToys.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --ext 2022 --nToys 1000 --POIs r --batch condor --queue workday
+```
+You might need to adjust the condor script slightly as it might not work out of the box and then submit manually.
+
+Then, you can create the plots with bands:
+```
+python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext 2022 --blindingRegion 125,125 --translateCats cats.json --doBands --doToyVeto --saveToyYields
+```
+
+Once the ToyYields have been saved, you can save time and just load them from disk because you specified to save them earlier:
+```
+python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext 2022 --blindingRegion 125,125 --translateCats cats.json --doBands --doToyVeto --loadToyYields ./SplusBModels2022/toyYields_CMS_hgg_mass.pkl
+```
 
 ## Stage 3
 
