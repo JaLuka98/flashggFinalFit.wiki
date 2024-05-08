@@ -134,7 +134,7 @@ combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --robustFit 
 ```
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 -o impacts.json
 python ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
-plotImpacts.py -i impacts_corrected.json -o impacts
+plotImpacts.py -i impacts_corrected_dropBkgModelParams.json -o impacts
 ```
 
 ## Plotting and checks
@@ -162,7 +162,7 @@ combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezePara
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --robustFit 1 --doFits --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH -o impacts.json
 python ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
-plotImpacts.py -i impacts_corrected.json --blind -o impacts_unblinded
+plotImpacts.py -i impacts_corrected_dropBkgModelParams.json -o impacts_unblinded --blind
 ```
 
 Note that "unblinded" in this context means that the real data is used to generate the impacts but the POI still remains blinded at this stage, as indicated by `--blind` in the arguments to `plotImpacts.py`. We are careful and do not display the technically accessible POI at this stage.
@@ -213,16 +213,79 @@ plotGof.py gof.json --statistic saturated --mass <xxx> -o inclusive_fiducial_gof
 
 Fill in the dummy value of the mass of <xxx> manually from the JSON (second line), it does not always seem to be exactly 125.38 due to some numerical precision issues.
 
+## Stage 2
+
+Stage 2 consists of pre-fit b-only plots, but with unblinded signal window around the nominal Higgs boson mass.
+
+You can produce a very simple plot like so.
+```
+python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext 2022 --blindingRegion 125,125 --translateCats cats.json
+```
+Note how we unblind the signal region by setting the width of the `blindingRegion` to zero. **DO NOT** run with `--unblind` in Stage 2 of the unblinding as this performs a s+b-fit to the data, which you are not allowed to do now, that is reserved for stage 3.
+This plot does not have any background uncertainty bands. If you want to plot them, too, you need to run toys.
+
+To do this, run
+```
+python makeToys.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --ext 2022 --nToys 1000 --POIs r --batch condor --queue workday
+```
+You might need to adjust the condor script slightly as it might not work out of the box and then submit manually.
+
+Then, you can create the plots with bands:
+```
+python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext 2022 --blindingRegion 125,125 --translateCats cats.json --doBands --doToyVeto --saveToyYields
+```
+
+Once the ToyYields have been saved, you can save time and just load them from disk because you specified to save them earlier:
+```
+python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext 2022 --blindingRegion 125,125 --translateCats cats.json --doBands --doToyVeto --loadToyYields ./SplusBModels2022/toyYields_CMS_hgg_mass.pkl
+```
 
 ## Stage 3
 
-What about saving the snapshot? TODO!
+### Extracting the observed best-fit POI
+
+In this substep, we want to produce a likelihood scan showing the best-fit POI both for stat-only and stat+syst. Special care is needed when performing stat-only fits to observed data: You want the likelihood to have the minimum at the same point, so you have the extract the best-fit nuisances (which are not necessarily one unlike in the Asimov fit) and save them to a snapshot. This snapshot is loaded and in a second fit, the constrained nuisances are completely frozen to these best fit values, reducing the uncertainty (stat-only or "unconstrained nuisances only) result.
 
 ```
-python RunFits.py --inputJson inputs.json --mode mu_fiducial_observed --batch condor --doObserved
-python CollectFits.py --inputJson inputs.json --mode mu_fiducial_observed --doObserved
+combine -M MultiDimFit Datacard_mu_fiducial.root -m 125.38 -n TEST --cminDefaultMinimizerStrategy=0 --algo grid --points 30 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH --floatOtherPOIs 1 --saveWorkspace --saveSpecifiedIndex pdfindex_best_resolution_2022_13TeV,pdfindex_medium_resolution_2022_13TeV,pdfindex_worst_resolution_2022_13TeV
+
+combine -M MultiDimFit higgsCombineTEST.MultiDimFit.mH125.38.root -m 125.38 --cminDefaultMinimizerStrategy=0 --algo grid --points 30 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH,allConstrainedNuisances --floatOtherPOIs 1 --snapshotName "MultiDimFit" -w w
+
+python plot1DScan.py higgsCombineTEST.MultiDimFit.mH125.38.root --others 'higgsCombineTest.MultiDimFit.mH125.38.root:stat-only:2' -o scan --POI r
 ```
 
+### S+B unblinded plots
+
+Unblinded with toys (bands) and s+b fit:
+
+Make new toys:
+
+```
+python makeToys.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --nToys 1000 --POIs r --batch condor --queue workday
+```
+
+To plot without bands but with postfit, run:
+
+```
+python makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json
+```
+
+To plot with bands, run:
+
+```
+python makeSplusBModelPlot.py](http://makesplusbmodelplot.py/) -inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --saveToyYields
+```
+
+Then, you can just load the saved yields whenever you want to do it again. In particular, you can also make plots summed over categories (unweighted/weighted):
+
+```
+python makeSplusBModelPlot.py](http://makesplusbmodelplot.py/) --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --loadToyYields ./SplusBModels2022_obs/toyYields_CMS_hgg_mass.pkl --doSumCategories --doCatWeights --saveWeights
+```
+
+
+-----------
+Outdated
+-----------
 Finally, you can plot the stat+syst vs the statonly scan also for the fit to the observed data:
 ```
 plot1DScan.py runFits_mu_fiducial/profile1D_syst_fixedMH_obs_r.root --y-cut 15 --y-max 15 --output r_statsyst_obs --POI r --translate ../Plots/pois_mu.json --main-label "Observed (stat+syst)" --main-color 1 --others runFits_mu_fiducial/profile1D_statonly_fixedMH_obs_r.root:"Stat only":2 --logo-sub "Internal"
