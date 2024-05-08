@@ -134,7 +134,7 @@ combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --robustFit 
 ```
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 -o impacts.json
 python ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
-plotImpacts.py -i impacts_corrected.json -o impacts
+plotImpacts.py -i impacts_corrected_dropBkgModelParams.json -o impacts
 ```
 
 ## Plotting and checks
@@ -162,7 +162,7 @@ combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezePara
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --robustFit 1 --doFits --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH -o impacts.json
 python ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
-plotImpacts.py -i impacts_corrected.json --blind -o impacts_unblinded
+plotImpacts.py -i impacts_corrected_dropBkgModelParams.json -o impacts_unblinded --blind
 ```
 
 Note that "unblinded" in this context means that the real data is used to generate the impacts but the POI still remains blinded at this stage, as indicated by `--blind` in the arguments to `plotImpacts.py`. We are careful and do not display the technically accessible POI at this stage.
