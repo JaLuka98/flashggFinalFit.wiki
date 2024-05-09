@@ -259,10 +259,10 @@ python plot1DScan.py higgsCombineTEST.MultiDimFit.mH125.38.root --others 'higgsC
 Unblinded with toys (bands) and s+b fit:
 
 Make new toys:
-
 ```
 python makeToys.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --nToys 1000 --POIs r --batch condor --queue workday
 ```
+Note: For this, you have to point to a postfit input ws file that you can either generate with the commands above for the unblinded POI or by running the best-fit point with finalfits commands: `python RunFits.py --inputJson inputs_bestfit.json --mode mu_fiducial --doObserved --batch condor`
 
 To plot without bands but with postfit, run:
 
@@ -273,15 +273,10 @@ python makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgs
 To plot with bands, run:
 
 ```
-python makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --saveToyYields
+python makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --saveToyYields --doSumCategories --doCatWeights --saveWeights
 ```
 
-Then, you can just load the saved yields whenever you want to do it again. In particular, you can also make plots summed over categories (unweighted/weighted):
-
-```
-python makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --loadToyYields ./SplusBModels2022_obs/toyYields_CMS_hgg_mass.pkl --doSumCategories --doCatWeights --saveWeights
-```
-
+Then, you can just load the saved yields whenever you want to do it again (see instructions in step 2).
 
 -----------
 Outdated
