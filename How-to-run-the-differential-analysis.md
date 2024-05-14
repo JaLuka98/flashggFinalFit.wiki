@@ -17,8 +17,6 @@ Replace `<path_to_allData_2022.root>` with the appropriate path to the completel
 
 ### MC
 
-Make sure that the pdfWeights are commented out in your `config_2022_<variable>.py`, otherwise the memory fills up, which the script cannot deal with at the moment. No worries, we will add the yield variations due to the pdfWeights manually to the datacard later, computing them from the parquet files alone.
-
 Execute
 ```
 python faster_tree2ws.py <variable> <path_to_root_dir_of_HiggsDNA_output>
@@ -40,7 +38,7 @@ NB: Please do not forget that the Background step is not fully pythonised yet, s
 
 Run the background fTests to determine the set of functions that enter the envelope (plus the nominal best fit) on the data sidebands using
 ```
-python RunBackgroundScripts.py --inputConfig config_2022_<variable>.py --mode fTestParallel
+python RunBackgroundScripts.py --inputConfig config/config_2022_<variable>.py --mode fTestParallel
 ```
 You can check the plots in `outdir_earlyAnalysis_<variable>` to see if they make sense.
 
@@ -49,19 +47,19 @@ You can check the plots in `outdir_earlyAnalysis_<variable>` to see if they make
 Run the following steps in succession to build the signal models.
 
 ```
-python RunSignalScripts.py --inputConfig config_2022preEE_<variable>.py --mode fTest --modeOpts "--doPlots"
-python RunSignalScripts.py --inputConfig config_2022postEE_<variable>.py --mode fTest --modeOpts "--doPlots"
+python RunSignalScripts.py --inputConfig config/config_2022preEE_<variable>.py --mode fTest --modeOpts "--doPlots"
+python RunSignalScripts.py --inputConfig config/config_2022postEE_<variable>.py --mode fTest --modeOpts "--doPlots"
 ```
 
 ```
-python RunSignalScripts.py --inputConfig config_2022preEE_<variable>.py --mode calcPhotonSyst
-python RunSignalScripts.py --inputConfig config_2022postEE_<variable>.py --mode calcPhotonSyst
+python RunSignalScripts.py --inputConfig config/config_2022preEE_<variable>.py --mode calcPhotonSyst
+python RunSignalScripts.py --inputConfig config/config_2022postEE_<variable>.py --mode calcPhotonSyst
 ```
 
 Run the final step of the signal modelling itself:
 ```
-python RunSignalScripts.py --inputConfig config_2022preEE_<variable>.py --mode signalFit --modeOpts "--doPlots"
-python RunSignalScripts.py --inputConfig config_2022postEE_<variable>.py --mode signalFit --modeOpts "--doPlots"
+python RunSignalScripts.py --inputConfig config/config_2022preEE_<variable>.py --mode signalFit --modeOpts "--doPlots"
+python RunSignalScripts.py --inputConfig config/config_2022postEE_<variable>.py --mode signalFit --modeOpts "--doPlots"
 ```
 Note that this might submit a lot of condor jobs (separately for process x category). You can avoid this by specifying `--groupSignalFitJobsByCat`, this will submit only process-inclusive job per category but this can take longer (obviously).
 
