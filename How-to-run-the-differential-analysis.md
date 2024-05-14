@@ -9,7 +9,7 @@ We describe the commands to convert the merged root NTuples from HiggsDNA into w
 ```
 mkdir ../input_output_data_<variable>_2022
 
-python trees2ws_data.py --inputConfig config_2022_<variable>.py --inputTreeFile <path_to_allData_2022.root> --outputWSDir ../input_output_data_<variable>_2022/
+python trees2ws_data.py --inputConfig config/config_2022_<variable>.py --inputTreeFile <path_to_allData_2022.root> --outputWSDir ../input_output_data_<variable>_2022/
 
 mv ../input_output_data_<variable>_2022/ws/allData_2022.root ../input_output_data_<variable>_2022/ws/allData.root
 ```
