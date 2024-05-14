@@ -19,7 +19,7 @@ Replace `<path_to_allData_2022.root>` with the appropriate path to the completel
 
 Execute
 ```
-python faster_tree2ws.py <variable> <path_to_root_dir_of_HiggsDNA_output>
+python faster_tree2ws_condor.py <variable> <path_to_root_dir_of_HiggsDNA_output>
 ```
 to run the tree2ws step for MC in parallel (might take a few minutes, but everything is done for you here).
 Please give the path to the `root` directory, created as a result of using the [prepare_output_file.py](https://gitlab.cern.ch/HiggsDNA-project/HiggsDNA/-/blob/master/scripts/prepare_output_file.py?ref_type=heads) routine from HiggsDNA, as a command-line argument to the python script.
@@ -64,7 +64,7 @@ python RunSignalScripts.py --inputConfig config/config_2022postEE_<variable>.py 
 Note that this might submit a lot of condor jobs (separately for process x category). You can avoid this by specifying `--groupSignalFitJobsByCat`, this will submit only process-inclusive job per category but this can take longer (obviously).
 
 ```
-python RunPackager.py --cats auto --exts earlyAnalysis_<variable>_2022preEE,earlyAnalysis_<variable>_2022postEE --mergeYears --inputWSDir ../input_output_<variable>_2022preEE/ws_signal/
+python RunPackager.py --cats auto --exts earlyAnalysis_<variable>_2022preEE,earlyAnalysis_<variable>_2022postEE --mergeYears --inputWSDir ../input_output_<variable>_2022preEE/ws_signal/ --outputExt packaged_<variable>
 ```
 
 ## Datacard
