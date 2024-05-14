@@ -70,7 +70,7 @@ python RunPackager.py --cats auto --exts earlyAnalysis_<variable>_2022preEE,earl
 ## Datacard
 
 ```
-python RunYields.py --inputWSDirMap 2022preEE=../input_output_<variable>_2022preEE/ws_signal,2022postEE=../input_output_<variable>_2022postEE/ws_signal --cats auto --procs auto --doSystematics --batch local --ext earlyAnalysis_<variable> --sigModelWSDir ./Models_<variable>/signal --bkgModelWSDir ./Models_<variable>/background --mergeYears --skipZeroes --ignore-warnings
+python RunYields.py --inputWSDirMap 2022preEE=../input_output_<variable>_2022preEE/ws_signal,2022postEE=../input_output_<variable>_2022postEE/ws_signal --cats auto --procs auto --doSystematics --batch local --ext earlyAnalysis_<variable> --sigModelWSDir ./Models_<variable>/signal --sigModelExt packaged_<variable> --bkgModelWSDir ./Models_<variable>/background --mergeYears --skipZeroes --ignore-warnings
 python makeDatacard.py --years 2022preEE,2022postEE --ext earlyAnalysis_<variable> --prune --pruneThreshold 0.001 --doSystematics --doMCStatUncertainty --output Datacard_<variable>
 ```
 
