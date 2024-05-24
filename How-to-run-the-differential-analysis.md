@@ -86,20 +86,14 @@ bash prepareTheDirectory.sh <variable>
 ```
 to copy the models over.
 
-Convert the datacard into a workspace:
+### Creating the workspace
+Note that variations of nuisances in bins with less than 100 events have been deactivated during the production of the datacard.
+To create the workspace for the respective variables run in the main directory: 
 
 ```
 python RunText2Workspace.py --mode differential_<gen_variable> --common_opts "-m 125.38 higgsMassRange=122,128" --batch local --ext <variable>
 ```
 
----
-
-### Creating the workspace
-Note that variations of nuisances in bins with less than 100 events have been deactivated during the production of the datacard.
-To create the workspace for the respective variables run in the main directory: 
-```
-./t2w_<variable>.sh
-``` 
 which will create `Datacard_<variable>.root`.
 
 ### Running the fits
