@@ -136,7 +136,7 @@ To compute the correlation matrices run in the main directory:
 ./runHesse.sh <variable>
 ```
 
-After the script is done, execute>
+After the script is done, execute:
 ```
 cd ../Plots
 python makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode differential_<gen_variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots
