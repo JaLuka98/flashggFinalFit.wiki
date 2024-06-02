@@ -30,6 +30,16 @@ bash cp_ws_to_signal_dir.sh ../input_output_2022postEE/
 ```
 This puts the workspaces (three per process and three per Higgs boson mass) into one single `ws_signal` directory in `../input_output_2022<era>/
 
+### Signal resolution plots
+
+You can create the classical CMS Hgg resolution plots by executing
+
+```
+python RunPlotter.py --procs all --cats <cats> --years 2022preEE,2022postEE --ext packaged
+```
+
+where <cats> is a valid category or `all`. You can also make the plot for different processes if needed.
+
 ## Background
 
 NB: Please do not forget that the Background step is not fully pythonised yet, so you have to `make` before you can use it.
