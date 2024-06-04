@@ -126,7 +126,7 @@ python CollectFits.py --inputJson inputs.json --mode mu_fiducial
 ```
 
 ```
-plot1DScan.py runFits_mu_fiducial/profile1D_syst_r.root --y-cut 20 --y-max 20 --output r_statsyst --POI r --translate ../Plots/pois_mu.json --main-label "Expected" --main-color 1 --others runFits_mu_fiducial/profile1D_statonly_r.root:"Stat only":2 --logo-sub "Work in Progress"
+plot1DScan.py runFits_mu_fiducial/profile1D_syst_r.root --y-cut 20 --y-max 20 --output r_statsyst_blinded --POI r --translate ../Plots/pois_mu.json --main-label "Expected" --main-color 1 --others runFits_mu_fiducial/profile1D_statonly_r.root:"Stat only":2 --logo-sub "Work in Progress"
 ```
 
 ### Impacts
