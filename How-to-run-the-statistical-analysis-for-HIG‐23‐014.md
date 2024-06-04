@@ -223,7 +223,7 @@ plotGof.py gof.json --statistic saturated --mass <xxx> -o inclusive_fiducial_gof
 
 Fill in the dummy value of the mass of <xxx> manually from the JSON (second line), it does not always seem to be exactly 125.38 due to some numerical precision issues.
 
-## Stage 2
+### Stage 2
 
 Stage 2 consists of pre-fit b-only plots, but with unblinded signal window around the nominal Higgs boson mass.
 
@@ -250,9 +250,9 @@ Once the ToyYields have been saved, you can save time and just load them from di
 python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext 2022 --blindingRegion 125,125 --translateCats cats.json --doBands --doToyVeto --loadToyYields ./SplusBModels2022/toyYields_CMS_hgg_mass.pkl
 ```
 
-## Stage 3
+### Stage 3
 
-### Extracting the observed best-fit POI
+#### Extracting the observed best-fit POI
 
 In this substep, we want to produce a likelihood scan showing the best-fit POI both for stat-only and stat+syst. Special care is needed when performing stat-only fits to observed data: You want the likelihood to have the minimum at the same point, so you have the extract the best-fit nuisances (which are not necessarily one unlike in the Asimov fit) and save them to a snapshot. This snapshot is loaded and in a second fit, the constrained nuisances are completely frozen to these best fit values, reducing the uncertainty (stat-only or "unconstrained nuisances only) result.
 
@@ -264,7 +264,7 @@ combine -M MultiDimFit higgsCombineTEST.MultiDimFit.mH125.38.root -m 125.38 --cm
 plot1DScan.py higgsCombineTEST.MultiDimFit.mH125.38.root --others 'higgsCombineTest.MultiDimFit.mH125.38.root:stat-only:2' -o r_statsyst_fixedMH_observed --POI r
 ```
 
-### S+B unblinded plots
+#### S+B unblinded plots
 
 Unblinded with toys (bands) and s+b fit:
 
