@@ -118,15 +118,15 @@ Note that we fix the Higgs mass to the best CMS value of 125.38. It is not float
 TODO: change the commands based on this. 
 
 ```
-python RunFits.py --inputJson inputs.json --mode mu_fiducial --batch condor
+python RunFits.py --inputJson inputs_fixed_MH.json --mode mu_fiducial --batch condor
 ```
 
 ```
-python CollectFits.py --inputJson inputs.json --mode mu_fiducial
+python CollectFits.py --inputJson inputs_fixed_MH.json --mode mu_fiducial
 ```
 
 ```
-plot1DScan.py runFits_mu_fiducial/profile1D_syst_r.root --y-cut 20 --y-max 20 --output r_statsyst_blinded --POI r --translate ../Plots/pois_mu.json --main-label "Expected" --main-color 1 --others runFits_mu_fiducial/profile1D_statonly_r.root:"Stat only":2 --logo-sub "Work in Progress"
+plot1DScan.py runFits_mu_fiducial/profile1D_syst_fixedMH_r.root --y-cut 20 --y-max 20 --output r_statsyst_fixedMH_blinded --POI r --translate ../Plots/pois_mu.json --main-label "Expected" --main-color 1 --others runFits_mu_fiducial/profile1D_statonly_fixedMH_r.root:"Stat only":2 --logo-sub "Work in Progress"
 ```
 
 ### Impacts
@@ -261,7 +261,7 @@ combine -M MultiDimFit Datacard_mu_fiducial.root -m 125.38 -n TEST --cminDefault
 
 combine -M MultiDimFit higgsCombineTEST.MultiDimFit.mH125.38.root -m 125.38 --cminDefaultMinimizerStrategy=0 --algo grid --points 30 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH,allConstrainedNuisances --floatOtherPOIs 1 --snapshotName "MultiDimFit" -w w
 
-python plot1DScan.py higgsCombineTEST.MultiDimFit.mH125.38.root --others 'higgsCombineTest.MultiDimFit.mH125.38.root:stat-only:2' -o scan --POI r
+plot1DScan.py higgsCombineTEST.MultiDimFit.mH125.38.root --others 'higgsCombineTest.MultiDimFit.mH125.38.root:stat-only:2' -o r_statsyst_fixedMH_observed --POI r
 ```
 
 ### S+B unblinded plots
