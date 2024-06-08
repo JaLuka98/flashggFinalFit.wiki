@@ -21,4 +21,7 @@ This creates appropriate masks in the output ws. If you turn on high verbosity, 
 [#1] INFO:ObjectHandling -- RooWorkspace::import(w) using existing copy of RooRealVar::mask_worst_resolution for import of RooSimultaneousOpt::model_s
 ```
 Then, you can perform the same fits as above but pass the appropriate channel masks with `--setParameters mask_XXX=1` (=1 means channel is turned OFF, 0 is the default).
+
+
+
 We also tried `combine -M ChannelCompatibilityCheck ../Datacard_mu_fiducial.root -m 125.38 -n HggCompatCheck` but that is not working yet...
