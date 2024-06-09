@@ -65,6 +65,15 @@ Note that this might submit a lot of condor jobs (separately for process x categ
 python RunPackager.py --cats auto --exts earlyAnalysis_2022preEE,earlyAnalysis_2022postEE --mergeYears --inputWSDir ../input_output_2022preEE/ws_signal/
 ```
 
+### Signal resolution plots
+
+Run 
+
+```
+python RunPlotter.py --procs all --cats <cat> --years 2022preEE,2022postEE --ext packaged ----translateCats resolution_cats.json
+```
+for <cat> in {best_resolution,medium_resolution,worst_resolution,all} to obtain the plots for the paper. To the same but with `--plot-years-separate` for the note.
+
 ## Datacard
 
 ```
