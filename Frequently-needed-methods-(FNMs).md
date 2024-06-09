@@ -1,3 +1,13 @@
+# How can I create the classical Hgg signal modelling plots?
+
+You can create plots like [this](https://cds.cern.ch/record/2825355/files/Figure_004-a.png) by executing
+
+```
+python RunPlotter.py --procs all --cats <cats> --years <list of years, comma separated> --ext packaged
+```
+
+in the Signal directory, where <cats> is a valid category or `all`. You can also make the plot for different processes if needed. Include the flag `--plot-years-separate` if you want to also display the individual years, if more than one.
+
 # How can I check the best-fit Higgs boson mass and the uncertainty when floating it in the fit?
 
 ```
