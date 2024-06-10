@@ -228,3 +228,42 @@ As soon as everything is done, execute:
 ```
 
 which will produce the pre-fit plots with the uncertainty bands.
+
+### Stage 3
+
+#### Extracting the observed best-fit POI
+In this substep, we want to produce a likelihood scan showing the best-fit POI both for stat-only and stat+syst. Special care is needed when performing stat-only fits to observed data: You want the likelihood to have the minimum at the same point, so you have the extract the best-fit nuisances (which are not necessarily one unlike in the Asimov fit) and save them to a snapshot. This snapshot is loaded and in a second fit, the constrained nuisances are completely frozen to these best fit values, reducing the uncertainty (stat-only or "unconstrained nuisances only) result.
+
+This task is split in two scripts. First launch in the `./Combine` folder:
+
+```bash
+./runFits_unblinded_first.sh <variable>
+```
+
+to extract the best-fit nuisances and save them in a snapshot. Then, to do the second fit run:
+
+```bash
+./runFits_unblinded_second.sh <variable>
+```
+
+Finally, for the plots:
+
+```bash
+./runFits_unblinded_third.sh <variable>
+```
+
+The plots can be found in `./runFits_<variable>/unblinded/<reco_bin>_statsyst_fixedMH_observed.pdf` for all RECO bins.
+
+Finally, we can compute the post-fit S plus B plots after we ran the unblinded POIs. To do that, execute:
+
+```bash
+./runSPlusBStage3_first.sh <variable>
+```
+
+to run the toys. This step can take a while, as for each POI 1000 toys are launched via HTCondor. 
+
+Finally, the plotting step is done with
+
+```bash
+./runSPlusBStage3_second.sh <variable>
+```
