@@ -193,7 +193,7 @@ To produce the Goodness-of-fit test (GOF) of a variable, simply execute in the `
 ./runGOF_first.sh <variable>
 ```
 
-This creates a new directory in the `runFits_<variable>` folder and performs an initial fit to unblinded data, but do not display the POI.However, the POI is left floating and the best-fit test statistic for the saturated model is computed.
+This creates a new directory in the `runFits_<variable>` folder and performs an initial fit to unblinded data, but do not display the POI. However, the POI is left floating and the best-fit test statistic for the saturated model is computed.
 
 After this first step is completed, run the toys from a background-only Asimov dataset by running:
 
@@ -210,3 +210,21 @@ This command launches the production of 10000 (1000 jobs a 10 toys) toys via HTC
 ```
 
 to produce the final plot. It will be located in `./runFits_<variable>/gof/differential_<variable>_gof.pdf`.
+
+### Stage 2
+
+Stage 2 consists of pre-fit b-only plots, but with unblinded signal window around the nominal Higgs boson mass.
+
+To produce the S plus B plot with bands, we have to run toys. To do that, run in the `./Combine` folder:
+
+```bash
+./runStage2_first.sh <variable>
+```
+
+As soon as everything is done, execute:
+
+```bash
+./runStage2_second.sh <variable>
+```
+
+which will produce the pre-fit plots with the uncertainty bands.
