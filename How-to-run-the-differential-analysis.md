@@ -187,44 +187,26 @@ If you want to also have the blue pulls (the "correct" CMS definition) on the pl
 
 #### Goodness-of-fit test (GOF)
 
-Again, we create a new directory to avoid polluting the main directory. Do `mdkir gof` and `cd` in that bad boi.
-
-Perform an initial fit to the unblinded data, but do not display the POI. However, the POI is left floating and the best-fit test statistic for the saturated model is computed.
+To produce the Goodness-of-fit test (GOF) of a variable, simply execute in the `Combine` directory:
 
 ```bash
-combine -M GoodnessOfFit ../Datacard_mu_fiducial.root --algo saturated -m 125.38 --freezeParameters MH -n .goodnessOfFit_data
+./runGOF_first.sh <variable>
 ```
 
-Then, run the toys from a background-only Asimov dataset.
+This creates a new directory in the `runFits_<variable>` folder and performs an initial fit to unblinded data, but do not display the POI.However, the POI is left floating and the best-fit test statistic for the saturated model is computed.
+
+After this first step is completed, run the toys from a background-only Asimov dataset by running:
 
 ```bash
-combine ../Datacard_mu_fiducial.root --algo saturated -t 1000 -M GoodnessOfFit -m 125.38 --freezeParameters MH -s -1 --toysFrequentist -n .goodnessOfFit_toys
+./runGOF_second.sh <variable>
 ```
-
-This can take a very long time for a complex model. You can also send the jobs to htcondor by calling `combineTool.py -M GoodnessOfFit ../Datacard_mu_fiducial.root --algo saturated -m 125.38 --freezeParameters MH -t 1000 -s -1 --job-mode condor --task-name gof_test -n .goodnessOfFit_toys`. Note that this somehow does not work properly at the moment and you have to manually edit the htcondor sh script by specifying something like
-
-```bash
-# Assuming each job handles 10 toys if the total number is 1000 and there are 100 jobs
-toy_start=$(( $1 * 10 ))
-toy_end=$(( $toy_start + 99 ))
-
-combine ../Datacard_mu_fiducial.root --algo saturated -t 10 -M GoodnessOfFit -m 125.38 --freezeParameters MH -s $toy_start --toysFrequentist -n .goodnessOfFit_toys${1}
-```
-
-at the end and edit the queue number in the sub file.
 
 You most likely do not worry about `RooSimultaneousOpt: number of channel masks must equal number of channels` during the fits.
 
-Then, when all the fits are done, collect the toys to a JSON.
+This command launches the production of 10000 (1000 jobs a 10 toys) toys via HTCondor. Check frequently with `condor_q` the status of the computation. When all toys are computed, run
 
 ```bash
-combineTool.py -M CollectGoodnessOfFit --input higgsCombine.goodnessOfFit_data.GoodnessOfFit.mH125.38.root higgsCombine.goodnessOfFit_toys* -m 125.38 -o gof.json
+./runGOF_third.sh <variable>
 ```
 
-and plot them.
-
-```bash
-plotGof.py gof.json --statistic saturated --mass <xxx> -o inclusive_fiducial_gof
-```
-
-Fill in the dummy value of the mass of <xxx> manually from the JSON (second line), it does not always seem to be exactly 125.38 due to some numerical precision issues.
+to produce the final plot. It will be located in `./runFits_<variable>/gof/differential_<variable>_gof.pdf`.
