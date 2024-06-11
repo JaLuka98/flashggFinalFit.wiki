@@ -267,3 +267,9 @@ Finally, the plotting step is done with
 ```bash
 ./runSPlusBStage3_second.sh <variable>
 ```
+
+To extract the p-value to compare against the Standard Model run:
+
+```bash
+./runPValues.sh <variable>
+```
