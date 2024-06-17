@@ -2,7 +2,7 @@ In order to run the statistical analysis of the differential cross sections for 
 
 ## Tree2WS
 
-We describe the commands to convert the merged root NTuples from HiggsDNA into workspaces in this section. Each step has to be run for every variable `<variable>`.
+We describe the commands to convert the merged root NTuples from HiggsDNA into workspaces in this section. Each step has to be run for every variable `<variable>`. For the transverse momentum choose `PTH`, for rapidity `rapidity` and for the number of associated jets choose `Njets2p5`.
 
 ### Data
 
@@ -100,7 +100,7 @@ Note that variations of nuisances in bins with less than 100 events have been de
 To create the workspace for the respective variables run in the main directory: 
 
 ```bash
-python RunText2Workspace.py --mode differential_<gen_variable> --common_opts "-m 125.38 higgsMassRange=122,128" --batch local --ext <variable>
+python RunText2Workspace.py --mode differential_<variable> --common_opts "-m 125.38 higgsMassRange=122,128" --batch local --ext <variable>
 ```
 
 which will create `Datacard_<variable>.root`.
@@ -142,8 +142,8 @@ To compute the correlation matrices run in the main directory:
 After the script is done, execute:
 ```bash
 cd ../Plots
-python makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode differential_<gen_variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots
-python makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode differential_<gen_variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots --doCov
+python makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode differential_<variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots
+python makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode differential_<variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots --doCov
 ```
 The correlation and covariance matrices are then located in `../Combine/runFits_<variable>/hesse/Plots`.
 
@@ -273,3 +273,4 @@ To extract the p-value to compare against the Standard Model run:
 ```bash
 ./runPValues.sh <variable>
 ```
+
