@@ -167,8 +167,8 @@ Stage 1 consists of unblinded impacts and Goodness-of-fit tests.
 To run the unblinded impacts, instead of fitting an Asimov dataset, one should fit to the data. We can proceed in a new directory with slightly changed commands to produce these impacts: `mkdir impacts_unblinded` and `cd impacts_unblinded`. Then, run:
 
 ```
-combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --doInitialFit --robustFit 1 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 --cminApproxPreFitTolerance 0.001
-combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --robustFit 1 --doFits --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 --cminApproxPreFitTolerance 0.001
+combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --doInitialFit --robustFit 1 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 --cminApproxPreFitTolerance 0.01 --setParameters r=1.15
+combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --robustFit 1 --doFits --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 ---setParameters r=1.15
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH -o impacts.json
 python3 ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
 plotImpacts.py -i impacts_corrected_dropBkgModelParams.json -o impacts_unblinded --blind
