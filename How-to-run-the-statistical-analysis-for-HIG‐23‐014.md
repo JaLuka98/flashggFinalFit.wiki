@@ -6,7 +6,7 @@ We describe the commands to convert the merged root NTuples from HiggsDNA into w
 
 ```
 mkdir ../input_output_2022
-python trees2ws_data.py --inputConfig config_2022.py --inputTreeFile <path_to_allData_2022.root> --outputWSDir ../input_output_2022/
+python3 trees2ws_data.py --inputConfig config_2022.py --inputTreeFile <path_to_allData_2022.root> --outputWSDir ../input_output_2022/
 mv ../input_output_2022/ws/allData_2022.root ../input_output_2022/ws/allData.root # This might not be needed anymore in CMSSW_14_1_X branch
 ```
 Replace `<path_to_allData_2022.root>` with the appropriate path to the completely merged root file (result of `prepare_output_file.py` from the HiggsDNA postprocessing steps.
@@ -17,7 +17,7 @@ Make sure that the pdfWeights are commented out in your `config_2022.py`, otherw
 
 Execute
 ```
-python faster_tree2ws.py <path_to_root_dir_of_HiggsDNA_output>
+python3 faster_tree2ws.py <path_to_root_dir_of_HiggsDNA_output>
 ```
 to run the tree2ws step for MC in parallel (might take a few minutes, but everything is done for you here).
 Please give the path to the `root` directory, created as a result of using the [prepare_output_file.py](https://gitlab.cern.ch/HiggsDNA-project/HiggsDNA/-/blob/master/scripts/prepare_output_file.py?ref_type=heads) routine from HiggsDNA, as a command-line argument to the python script.
@@ -36,7 +36,7 @@ NB: Please do not forget that the Background step is not fully pythonised yet, s
 
 Run the background fTests to determine the set of functions that enter the envelope (plus the nominal best fit) on the data sidebands using
 ```
-python RunBackgroundScripts.py --inputConfig config_2022.py --mode fTestParallel
+python3 RunBackgroundScripts.py --inputConfig config_2022.py --mode fTestParallel
 ```
 You can check the plots in `outdir_earlyAnalysis` to see if they make sense.
 
@@ -45,24 +45,24 @@ You can check the plots in `outdir_earlyAnalysis` to see if they make sense.
 Run the following steps in succession to build the signal models.
 
 ```
-python RunSignalScripts.py --inputConfig config_2022preEE.py --mode fTest --modeOpts "--doPlots"
-python RunSignalScripts.py --inputConfig config_2022postEE.py --mode fTest --modeOpts "--doPlots"
+python3 RunSignalScripts.py --inputConfig config_2022preEE.py --mode fTest --modeOpts "--doPlots"
+python3 RunSignalScripts.py --inputConfig config_2022postEE.py --mode fTest --modeOpts "--doPlots"
 ```
 
 ```
-python RunSignalScripts.py --inputConfig config_2022preEE.py --mode calcPhotonSyst
-python RunSignalScripts.py --inputConfig config_2022postEE.py --mode calcPhotonSyst
+python3 RunSignalScripts.py --inputConfig config_2022preEE.py --mode calcPhotonSyst
+python3 RunSignalScripts.py --inputConfig config_2022postEE.py --mode calcPhotonSyst
 ```
 
 Run the final step of the signal modelling itself:
 ```
-python RunSignalScripts.py --inputConfig config_2022preEE.py --mode signalFit --modeOpts "--doPlots --beamspotWidthData 3.5 --beamspotWidthMC 3.7"
-python RunSignalScripts.py --inputConfig config_2022postEE.py --mode signalFit --modeOpts "--doPlots --beamspotWidthData 3.5 --beamspotWidthMC 3.7"
+python3 RunSignalScripts.py --inputConfig config_2022preEE.py --mode signalFit --modeOpts "--doPlots --beamspotWidthData 3.5 --beamspotWidthMC 3.7"
+python3 RunSignalScripts.py --inputConfig config_2022postEE.py --mode signalFit --modeOpts "--doPlots --beamspotWidthData 3.5 --beamspotWidthMC 3.7"
 ```
 Note that this might submit a lot of condor jobs (separately for process x category). You can avoid this by specifying `--groupSignalFitJobsByCat`, this will submit only process-inclusive job per category but this can take longer (obviously).
 
 ```
-python RunPackager.py --cats auto --exts earlyAnalysis_2022preEE,earlyAnalysis_2022postEE --mergeYears --inputWSDir ../input_output_2022preEE/ws_signal/
+python3 RunPackager.py --cats auto --exts earlyAnalysis_2022preEE,earlyAnalysis_2022postEE --mergeYears --inputWSDir ../input_output_2022preEE/ws_signal/
 ```
 
 ### Signal resolution plots
@@ -70,7 +70,7 @@ python RunPackager.py --cats auto --exts earlyAnalysis_2022preEE,earlyAnalysis_2
 Run 
 
 ```
-python RunPlotter.py --procs all --cats <cat> --years 2022preEE,2022postEE --ext packaged ----translateCats resolution_cats.json
+python3 RunPlotter.py --procs all --cats <cat> --years 2022preEE,2022postEE --ext packaged ----translateCats resolution_cats.json
 ```
 for <cat> in {best_resolution,medium_resolution,worst_resolution,all} to obtain the plots for the paper. To the same but with `--plot-years-separate` for the note.
 
