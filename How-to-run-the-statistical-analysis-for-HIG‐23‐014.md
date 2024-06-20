@@ -125,7 +125,7 @@ python3 CollectFits.py --inputJson inputs_fixed_MH.json --mode mu_fiducial
 ```
 
 ```
-plot1DScan.py runFits_mu_fiducial/profile1D_syst_fixedMH_r.root --y-cut 20 --y-max 20 --output r_statsyst_fixedMH_blinded --POI r --translate ../Plots/pois_mu.json --main-label "Expected" --main-color 1 --others runFits_mu_fiducial/profile1D_statonly_fixedMH_r.root:"Stat only":2 --logo-sub "Work in Progress"
+plot1DScan.py runFits_mu_fiducial/profile1D_syst_fixedMH_r.root --y-cut 20 --y-max 20 --output r_statsyst_fixedMH_blinded --POI r --translate ../Plots/pois_mu.json --main-label "Expected" --main-color 1 --others runFits_mu_fiducial/profile1D_statonly_fixedMH_r.root:"Stat only":2 --logo-sub "Work in Progress" --breakdown syst,stat
 ```
 
 ### Impacts
@@ -260,7 +260,7 @@ combine -M MultiDimFit Datacard_mu_fiducial.root -m 125.38 -n TEST --cminDefault
 
 combine -M MultiDimFit higgsCombineTEST.MultiDimFit.mH125.38.root -m 125.38 --cminDefaultMinimizerStrategy=0 --algo grid --points 30 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH,allConstrainedNuisances --floatOtherPOIs 1 --snapshotName "MultiDimFit" -w w
 
-plot1DScan.py higgsCombineTEST.MultiDimFit.mH125.38.root --others 'higgsCombineTest.MultiDimFit.mH125.38.root:stat-only:2' -o r_statsyst_fixedMH_observed --POI r
+plot1DScan.py higgsCombineTEST.MultiDimFit.mH125.38.root --others 'higgsCombineTest.MultiDimFit.mH125.38.root:stat-only:2' -o r_statsyst_fixedMH_observed --POI r --breakdown syst,stat
 ```
 
 #### S+B unblinded plots
