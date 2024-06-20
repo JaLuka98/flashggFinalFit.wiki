@@ -70,7 +70,7 @@ python3 RunPackager.py --cats auto --exts earlyAnalysis_2022preEE,earlyAnalysis_
 Run 
 
 ```
-python3 RunPlotter.py --procs all --cats <cat> --years 2022preEE,2022postEE --ext packaged ----translateCats resolution_cats.json
+python3 RunPlotter.py --procs all --cats <cat> --years 2022preEE,2022postEE --ext packaged --translateCats resolution_cats.json
 ```
 for <cat> in {best_resolution,medium_resolution,worst_resolution,all} to obtain the plots for the paper. To the same but with `--plot-years-separate` for the note.
 
