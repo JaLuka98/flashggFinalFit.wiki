@@ -7,7 +7,7 @@ We describe the commands to convert the merged root NTuples from HiggsDNA into w
 ```
 mkdir ../input_output_2022
 python trees2ws_data.py --inputConfig config_2022.py --inputTreeFile <path_to_allData_2022.root> --outputWSDir ../input_output_2022/
-mv ../input_output_2022/ws/allData_2022.root ../input_output_2022/ws/allData.root
+mv ../input_output_2022/ws/allData_2022.root ../input_output_2022/ws/allData.root # This might not be needed anymore in CMSSW_14_1_X branch
 ```
 Replace `<path_to_allData_2022.root>` with the appropriate path to the completely merged root file (result of `prepare_output_file.py` from the HiggsDNA postprocessing steps.
 
