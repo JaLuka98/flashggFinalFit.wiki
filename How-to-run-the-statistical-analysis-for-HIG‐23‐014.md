@@ -142,7 +142,7 @@ combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezePara
 
 ```
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 -o impacts.json
-python ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
+python3 ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
 plotImpacts.py -i impacts_corrected_dropBkgModelParams.json -o impacts
 ```
 
