@@ -100,7 +100,7 @@ Note that variations of nuisances in bins with less than 100 events have been de
 To create the workspace for the respective variables run in the main directory: 
 
 ```bash
-python3 RunText2Workspace.py --mode differential_<variable> --common_opts "-m 125.38 higgsMassRange=122,128" --batch local --ext <variable>
+python3 RunText2Workspace.py --mode <variable> --common_opts "-m 125.38 higgsMassRange=122,128" --batch local --ext <variable>
 ```
 
 which will create `Datacard_<variable>.root`.
@@ -142,8 +142,8 @@ To compute the correlation and the covariance matrices run in the main directory
 After the script is done, execute:
 ```bash
 cd ../Plots
-python3 makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode differential_<variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots
-python3 makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode differential_<variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots --doCov
+python3 makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode <variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots
+python3 makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode <variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots --doCov
 ```
 The correlation and covariance matrices are then located in `../Combine/runFits_<variable>/hesse/Plots`.
 
