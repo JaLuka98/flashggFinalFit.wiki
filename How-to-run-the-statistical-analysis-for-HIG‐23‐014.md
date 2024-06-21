@@ -6,8 +6,8 @@ We describe the commands to convert the merged root NTuples from HiggsDNA into w
 
 ```
 mkdir ../input_output_2022
-python trees2ws_data.py --inputConfig config_2022.py --inputTreeFile <path_to_allData_2022.root> --outputWSDir ../input_output_2022/
-mv ../input_output_2022/ws/allData_2022.root ../input_output_2022/ws/allData.root
+python3 trees2ws_data.py --inputConfig config_2022.py --inputTreeFile <path_to_allData_2022.root> --outputWSDir ../input_output_2022/
+mv ../input_output_2022/ws/allData_2022.root ../input_output_2022/ws/allData.root # This might not be needed anymore in CMSSW_14_1_X branch
 ```
 Replace `<path_to_allData_2022.root>` with the appropriate path to the completely merged root file (result of `prepare_output_file.py` from the HiggsDNA postprocessing steps.
 
@@ -17,7 +17,7 @@ Make sure that the pdfWeights are commented out in your `config_2022.py`, otherw
 
 Execute
 ```
-python faster_tree2ws.py <path_to_root_dir_of_HiggsDNA_output>
+python3 faster_tree2ws.py <path_to_root_dir_of_HiggsDNA_output>
 ```
 to run the tree2ws step for MC in parallel (might take a few minutes, but everything is done for you here).
 Please give the path to the `root` directory, created as a result of using the [prepare_output_file.py](https://gitlab.cern.ch/HiggsDNA-project/HiggsDNA/-/blob/master/scripts/prepare_output_file.py?ref_type=heads) routine from HiggsDNA, as a command-line argument to the python script.
@@ -36,7 +36,7 @@ NB: Please do not forget that the Background step is not fully pythonised yet, s
 
 Run the background fTests to determine the set of functions that enter the envelope (plus the nominal best fit) on the data sidebands using
 ```
-python RunBackgroundScripts.py --inputConfig config_2022.py --mode fTestParallel
+python3 RunBackgroundScripts.py --inputConfig config_2022.py --mode fTestParallel
 ```
 You can check the plots in `outdir_earlyAnalysis` to see if they make sense.
 
@@ -45,24 +45,24 @@ You can check the plots in `outdir_earlyAnalysis` to see if they make sense.
 Run the following steps in succession to build the signal models.
 
 ```
-python RunSignalScripts.py --inputConfig config_2022preEE.py --mode fTest --modeOpts "--doPlots"
-python RunSignalScripts.py --inputConfig config_2022postEE.py --mode fTest --modeOpts "--doPlots"
+python3 RunSignalScripts.py --inputConfig config_2022preEE.py --mode fTest --modeOpts "--doPlots"
+python3 RunSignalScripts.py --inputConfig config_2022postEE.py --mode fTest --modeOpts "--doPlots"
 ```
 
 ```
-python RunSignalScripts.py --inputConfig config_2022preEE.py --mode calcPhotonSyst
-python RunSignalScripts.py --inputConfig config_2022postEE.py --mode calcPhotonSyst
+python3 RunSignalScripts.py --inputConfig config_2022preEE.py --mode calcPhotonSyst
+python3 RunSignalScripts.py --inputConfig config_2022postEE.py --mode calcPhotonSyst
 ```
 
 Run the final step of the signal modelling itself:
 ```
-python RunSignalScripts.py --inputConfig config_2022preEE.py --mode signalFit --modeOpts "--doPlots --beamspotWidthData 3.5 --beamspotWidthMC 3.7"
-python RunSignalScripts.py --inputConfig config_2022postEE.py --mode signalFit --modeOpts "--doPlots --beamspotWidthData 3.5 --beamspotWidthMC 3.7"
+python3 RunSignalScripts.py --inputConfig config_2022preEE.py --mode signalFit --modeOpts "--doPlots --beamspotWidthData 3.5 --beamspotWidthMC 3.7"
+python3 RunSignalScripts.py --inputConfig config_2022postEE.py --mode signalFit --modeOpts "--doPlots --beamspotWidthData 3.5 --beamspotWidthMC 3.7"
 ```
 Note that this might submit a lot of condor jobs (separately for process x category). You can avoid this by specifying `--groupSignalFitJobsByCat`, this will submit only process-inclusive job per category but this can take longer (obviously).
 
 ```
-python RunPackager.py --cats auto --exts earlyAnalysis_2022preEE,earlyAnalysis_2022postEE --mergeYears --inputWSDir ../input_output_2022preEE/ws_signal/
+python3 RunPackager.py --cats auto --exts earlyAnalysis_2022preEE,earlyAnalysis_2022postEE --mergeYears --inputWSDir ../input_output_2022preEE/ws_signal/
 ```
 
 ### Signal resolution plots
@@ -70,20 +70,20 @@ python RunPackager.py --cats auto --exts earlyAnalysis_2022preEE,earlyAnalysis_2
 Run 
 
 ```
-python RunPlotter.py --procs all --cats <cat> --years 2022preEE,2022postEE --ext packaged ----translateCats resolution_cats.json
+python3 RunPlotter.py --procs all --cats <cat> --years 2022preEE,2022postEE --ext packaged --translateCats resolution_cats.json
 ```
 for <cat> in {best_resolution,medium_resolution,worst_resolution,all} to obtain the plots for the paper. To the same but with `--plot-years-separate` for the note.
 
 ## Datacard
 
 ```
-python RunYields.py --inputWSDirMap 2022preEE=../input_output_2022preEE/ws_signal,2022postEE=../input_output_2022postEE/ws_signal --cats auto --procs auto --doSystematics --batch local --ext earlyAnalysis --mergeYears --skipZeroes
-python makeDatacard.py --years 2022preEE,2022postEE --ext earlyAnalysis --prune --pruneThreshold 0.001 --doSystematics --doMCStatUncertainty
+python3 RunYields.py --inputWSDirMap 2022preEE=../input_output_2022preEE/ws_signal,2022postEE=../input_output_2022postEE/ws_signal --cats auto --procs auto --doSystematics --batch local --ext earlyAnalysis --mergeYears --skipZeroes
+python3 makeDatacard.py --years 2022preEE,2022postEE --ext earlyAnalysis --prune --pruneThreshold 0.001 --doSystematics --doMCStatUncertainty
 ```
 
 For differentials, we recommend cleaning the datacard of large variations with
 ```
-python cleanDatacard.py --datacard Datacard.txt --factor 1.5 --removeDoubleSided
+python3 cleanDatacard.py --datacard Datacard.txt --factor 1.5 --removeDoubleSided
 ```
 This is **NOT RECOMMENDED** for the inclusive result.
 
@@ -107,7 +107,7 @@ Before converting the datacard to a workspace, insert the pdfWeights calculated 
 Finally, convert the datacard into a workspace:
 
 ```
-python RunText2Workspace.py --mode mu_fiducial --common_opts "-m 125.38 higgsMassRange=122,128" --batch local
+python3 RunText2Workspace.py --mode mu_fiducial --common_opts "-m 125.38 higgsMassRange=122,128" --batch local
 ```
 
 ### Performing the actual final fit
@@ -117,15 +117,15 @@ Note that we fix the Higgs mass to the best CMS value of 125.38. It is not float
 TODO: change the commands based on this. 
 
 ```
-python RunFits.py --inputJson inputs_fixed_MH.json --mode mu_fiducial --batch condor
+python3 RunFits.py --inputJson inputs_fixed_MH.json --mode mu_fiducial --batch condor
 ```
 
 ```
-python CollectFits.py --inputJson inputs_fixed_MH.json --mode mu_fiducial
+python3 CollectFits.py --inputJson inputs_fixed_MH.json --mode mu_fiducial
 ```
 
 ```
-plot1DScan.py runFits_mu_fiducial/profile1D_syst_fixedMH_r.root --y-cut 20 --y-max 20 --output r_statsyst_fixedMH_blinded --POI r --translate ../Plots/pois_mu.json --main-label "Expected" --main-color 1 --others runFits_mu_fiducial/profile1D_statonly_fixedMH_r.root:"Stat only":2 --logo-sub "Work in Progress"
+plot1DScan.py runFits_mu_fiducial/profile1D_syst_fixedMH_r.root --y-cut 20 --y-max 20 --output r_statsyst_fixedMH_blinded --POI r --translate ../Plots/pois_mu.json --main-label "Expected" --main-color 1 --others runFits_mu_fiducial/profile1D_statonly_fixedMH_r.root:"Stat only":2 --logo-sub "Work in Progress" --breakdown syst,stat
 ```
 
 ### Impacts
@@ -133,16 +133,16 @@ plot1DScan.py runFits_mu_fiducial/profile1D_syst_fixedMH_r.root --y-cut 20 --y-m
 It is best to make the impacts in a separate directory to avoid polluting the `Combine` directory directly, so do `mkdir impacts` (or any other name that you deem suitable) and `cd` in there.
 
 ```
-combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --doInitialFit --robustFit 1 -t -1 --setParameters r=1 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
+combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --doInitialFit --robustFit 1 -t -1 --setParameters r=1 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
 ```
 
 ```
-combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --robustFit 1 --doFits -t -1 --setParameters r=1 --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
+combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --robustFit 1 --doFits -t -1 --setParameters r=1 --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
 ```
 
 ```
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 -o impacts.json
-python ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
+python3 ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
 plotImpacts.py -i impacts_corrected_dropBkgModelParams.json -o impacts
 ```
 
@@ -151,7 +151,7 @@ plotImpacts.py -i impacts_corrected_dropBkgModelParams.json -o impacts
 There are some helpful scripts in the `Plots` directory. For example, to make the classical S+B plots, one can use
 
 ```
-python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext _2022 --translateCats cats.json
+python3 makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext _2022 --translateCats cats.json
 ```
 
 ## Unblinding
@@ -167,10 +167,10 @@ Stage 1 consists of unblinded impacts and Goodness-of-fit tests.
 To run the unblinded impacts, instead of fitting an Asimov dataset, one should fit to the data. We can proceed in a new directory with slightly changed commands to produce these impacts: `mkdir impacts_unblinded` and `cd impacts_unblinded`. Then, run:
 
 ```
-combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --doInitialFit --robustFit 1 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
-combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --robustFit 1 --doFits --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2
+combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --doInitialFit --robustFit 1 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 --cminApproxPreFitTolerance 0.01 --setParameters r=1.15
+combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --robustFit 1 --doFits --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 ---cminApproxPreFitTolerance 0.01 --stepSize 0.05 --setCrossingTolerance 0.00005 --setParameters r=1.158 --robustHesse 1
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH -o impacts.json
-python ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
+python3 ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
 plotImpacts.py -i impacts_corrected_dropBkgModelParams.json -o impacts_unblinded --blind
 ```
 
@@ -228,25 +228,25 @@ Stage 2 consists of pre-fit b-only plots, but with unblinded signal window aroun
 
 You can produce a very simple plot like so.
 ```
-python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext 2022 --blindingRegion 125,125 --translateCats cats.json
+python3 makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext 2022 --blindingRegion 125,125 --translateCats cats.json
 ```
 Note how we unblind the signal region by setting the width of the `blindingRegion` to zero. **DO NOT** run with `--unblind` in Stage 2 of the unblinding as this performs a s+b-fit to the data, which you are not allowed to do now, that is reserved for stage 3.
 This plot does not have any background uncertainty bands. If you want to plot them, too, you need to run toys.
 
 To do this, run
 ```
-python makeToys.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --ext 2022 --nToys 1000 --POIs r --batch condor --queue workday
+python3 makeToys.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --ext 2022 --nToys 1000 --POIs r --batch condor --queue workday
 ```
 You might need to adjust the condor script slightly as it might not work out of the box and then submit manually.
 
 Then, you can create the plots with bands:
 ```
-python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext 2022 --blindingRegion 125,125 --translateCats cats.json --doBands --doToyVeto --saveToyYields
+python3 makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext 2022 --blindingRegion 125,125 --translateCats cats.json --doBands --doToyVeto --saveToyYields
 ```
 
 Once the ToyYields have been saved, you can save time and just load them from disk because you specified to save them earlier:
 ```
-python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext 2022 --blindingRegion 125,125 --translateCats cats.json --doBands --doToyVeto --loadToyYields ./SplusBModels2022/toyYields_CMS_hgg_mass.pkl
+python3 makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root --cats all --doZeroes --ext 2022 --blindingRegion 125,125 --translateCats cats.json --doBands --doToyVeto --loadToyYields ./SplusBModels2022/toyYields_CMS_hgg_mass.pkl
 ```
 
 ### Stage 3
@@ -256,11 +256,11 @@ python makeSplusBModelPlot.py --inputWSFile ../Combine/Datacard_mu_fiducial.root
 In this substep, we want to produce a likelihood scan showing the best-fit POI both for stat-only and stat+syst. Special care is needed when performing stat-only fits to observed data: You want the likelihood to have the minimum at the same point, so you have the extract the best-fit nuisances (which are not necessarily one unlike in the Asimov fit) and save them to a snapshot. This snapshot is loaded and in a second fit, the constrained nuisances are completely frozen to these best fit values, reducing the uncertainty (stat-only or "unconstrained nuisances only) result.
 
 ```
-combine -M MultiDimFit Datacard_mu_fiducial.root -m 125.38 -n TEST --cminDefaultMinimizerStrategy=0 --algo grid --points 30 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH --floatOtherPOIs 1 --saveWorkspace --saveSpecifiedIndex pdfindex_best_resolution_2022_13TeV,pdfindex_medium_resolution_2022_13TeV,pdfindex_worst_resolution_2022_13TeV
+combine -M MultiDimFit Datacard_mu_fiducial.root -m 125.38 -n TEST --cminDefaultMinimizerStrategy=0 --algo grid --points 30 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH --floatOtherPOIs 1 --saveWorkspace --saveSpecifiedIndex pdfindex_best_resolution_2022_13TeV,pdfindex_medium_resolution_2022_13TeV,pdfindex_worst_resolution_2022_13TeV --cminApproxPreFitTolerance 0.01
 
-combine -M MultiDimFit higgsCombineTEST.MultiDimFit.mH125.38.root -m 125.38 --cminDefaultMinimizerStrategy=0 --algo grid --points 30 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH,allConstrainedNuisances --floatOtherPOIs 1 --snapshotName "MultiDimFit" -w w
+combine -M MultiDimFit higgsCombineTEST.MultiDimFit.mH125.38.root -m 125.38 --cminDefaultMinimizerStrategy=0 --algo grid --points 30 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH,allConstrainedNuisances --floatOtherPOIs 1 --snapshotName "MultiDimFit" -w w --cminApproxPreFitTolerance 0.01
 
-plot1DScan.py higgsCombineTEST.MultiDimFit.mH125.38.root --others 'higgsCombineTest.MultiDimFit.mH125.38.root:stat-only:2' -o r_statsyst_fixedMH_observed --POI r
+plot1DScan.py higgsCombineTEST.MultiDimFit.mH125.38.root --others 'higgsCombineTest.MultiDimFit.mH125.38.root:stat-only:2' -o r_statsyst_fixedMH_observed --POI r --breakdown syst,stat
 ```
 
 #### S+B unblinded plots
@@ -269,20 +269,20 @@ Unblinded with toys (bands) and s+b fit:
 
 Make new toys:
 ```
-python makeToys.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --nToys 1000 --POIs r --batch condor --queue workday
+python3 makeToys.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --nToys 1000 --POIs r --batch condor --queue workday
 ```
 Note: For this, you have to point to a postfit input ws file that you can either generate with the commands above for the unblinded POI or by running the best-fit point with finalfits commands: `python RunFits.py --inputJson inputs_bestfit.json --mode mu_fiducial --doObserved --batch condor`
 
 To plot without bands but with postfit, run:
 
 ```
-python makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json
+python3 makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json
 ```
 
 To plot with bands, run:
 
 ```
-python makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --saveToyYields --doSumCategories --doCatWeights --saveWeights
+python3 makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --saveToyYields --doSumCategories --doCatWeights --saveWeights
 ```
 
 Then, you can just load the saved yields whenever you want to do it again (see instructions in step 2).
