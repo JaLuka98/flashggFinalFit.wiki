@@ -67,6 +67,20 @@ Note that this might submit a lot of condor jobs (separately for process x categ
 python3 RunPackager.py --cats auto --exts earlyAnalysis_<variable>_2022preEE,earlyAnalysis_<variable>_2022postEE --mergeYears --inputWSDir ../input_output_<variable>_2022preEE/ws_signal/ --outputExt packaged_<variable>
 ```
 
+Now, the signal model can be plotted in the individual categories. One can choose between plotting the years separately (`--plot-years-separate`) or merging all years together. In order to make the plots presentable, one might choose an appropriate translate JSON file (`--translateCats <path/to/translate.json>`).
+
+To plot all categories merged in one plot:
+
+```bash
+python3 RunPlotter.py --plot-years-separate --translateCats ../Plots/cats.json --procs all --cats all --years 2022preEE,2022postEE --ext packaged_<variable>
+```
+
+To plot individual categories (separate `cat0`, `cat1` and `cat2` with commas):
+
+```bash
+python3 RunPlotter.py --plot-years-separate --translateCats ../Plots/cats.json --procs all --cats <catName>=<catName_cat0>,<catName_cat1>,<catName_cat2> --years 2022preEE,2022postEE --ext packaged_<variable>
+```
+
 ## Datacard
 
 ```bash
