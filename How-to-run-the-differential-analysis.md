@@ -9,7 +9,7 @@ We describe the commands to convert the merged root NTuples from HiggsDNA into w
 ```bash
 mkdir ../input_output_data_<variable>_2022
 
-python trees2ws_data.py --inputConfig config/config_2022_<variable>.py --inputTreeFile <path_to_allData_2022.root> --outputWSDir ../input_output_data_<variable>_2022/
+python3 trees2ws_data.py --inputConfig config/config_2022_<variable>.py --inputTreeFile <path_to_allData_2022.root> --outputWSDir ../input_output_data_<variable>_2022/
 
 mv ../input_output_data_<variable>_2022/ws/allData_2022.root ../input_output_data_<variable>_2022/ws/allData.root
 ```
@@ -19,7 +19,7 @@ Replace `<path_to_allData_2022.root>` with the appropriate path to the completel
 
 Execute
 ```bash
-python faster_tree2ws_condor.py <variable> <path_to_root_dir_of_HiggsDNA_output>
+python3 faster_tree2ws_condor.py <variable> <path_to_root_dir_of_HiggsDNA_output>
 ```
 to run the tree2ws step for MC in parallel (might take a few minutes, but everything is done for you here).
 Please give the path to the `root` directory, created as a result of using the [prepare_output_file.py](https://gitlab.cern.ch/HiggsDNA-project/HiggsDNA/-/blob/master/scripts/prepare_output_file.py?ref_type=heads) routine from HiggsDNA, as a command-line argument to the python script.
@@ -38,7 +38,7 @@ NB: Please do not forget that the Background step is not fully pythonised yet, s
 
 Run the background fTests to determine the set of functions that enter the envelope (plus the nominal best fit) on the data sidebands using
 ```bash
-python RunBackgroundScripts.py --inputConfig config/config_2022_<variable>.py --mode fTestParallel
+python3 RunBackgroundScripts.py --inputConfig config/config_2022_<variable>.py --mode fTestParallel
 ```
 You can check the plots in `outdir_earlyAnalysis_<variable>` to see if they make sense.
 
@@ -47,31 +47,31 @@ You can check the plots in `outdir_earlyAnalysis_<variable>` to see if they make
 Run the following steps in succession to build the signal models.
 
 ```bash
-python RunSignalScripts.py --inputConfig config/config_2022preEE_<variable>.py --mode fTest --modeOpts "--doPlots"
-python RunSignalScripts.py --inputConfig config/config_2022postEE_<variable>.py --mode fTest --modeOpts "--doPlots"
+python3 RunSignalScripts.py --inputConfig config/config_2022preEE_<variable>.py --mode fTest --modeOpts "--doPlots"
+python3 RunSignalScripts.py --inputConfig config/config_2022postEE_<variable>.py --mode fTest --modeOpts "--doPlots"
 ```
 
 ```bash
-python RunSignalScripts.py --inputConfig config/config_2022preEE_<variable>.py --mode calcPhotonSyst
-python RunSignalScripts.py --inputConfig config/config_2022postEE_<variable>.py --mode calcPhotonSyst
+python3 RunSignalScripts.py --inputConfig config/config_2022preEE_<variable>.py --mode calcPhotonSyst
+python3 RunSignalScripts.py --inputConfig config/config_2022postEE_<variable>.py --mode calcPhotonSyst
 ```
 
 Run the final step of the signal modelling itself:
 ```bash
-python RunSignalScripts.py --inputConfig config/config_2022preEE_<variable>.py --mode signalFit --modeOpts "--doPlots"
-python RunSignalScripts.py --inputConfig config/config_2022postEE_<variable>.py --mode signalFit --modeOpts "--doPlots"
+python3 RunSignalScripts.py --inputConfig config/config_2022preEE_<variable>.py --mode signalFit --modeOpts "--doPlots"
+python3 RunSignalScripts.py --inputConfig config/config_2022postEE_<variable>.py --mode signalFit --modeOpts "--doPlots"
 ```
 Note that this might submit a lot of condor jobs (separately for process x category). You can avoid this by specifying `--groupSignalFitJobsByCat`, this will submit only process-inclusive job per category but this can take longer (obviously).
 
 ```bash
-python RunPackager.py --cats auto --exts earlyAnalysis_<variable>_2022preEE,earlyAnalysis_<variable>_2022postEE --mergeYears --inputWSDir ../input_output_<variable>_2022preEE/ws_signal/ --outputExt packaged_<variable>
+python3 RunPackager.py --cats auto --exts earlyAnalysis_<variable>_2022preEE,earlyAnalysis_<variable>_2022postEE --mergeYears --inputWSDir ../input_output_<variable>_2022preEE/ws_signal/ --outputExt packaged_<variable>
 ```
 
 ## Datacard
 
 ```bash
-python RunYields.py --inputWSDirMap 2022preEE=../input_output_<variable>_2022preEE/ws_signal,2022postEE=../input_output_<variable>_2022postEE/ws_signal --cats auto --procs auto --doSystematics --batch local --ext earlyAnalysis_<variable> --sigModelWSDir ./Models_<variable>/signal --sigModelExt packaged_<variable> --bkgModelWSDir ./Models_<variable>/background --mergeYears --skipZeroes --ignore-warnings
-python makeDatacard.py --years 2022preEE,2022postEE --ext earlyAnalysis_<variable> --prune --pruneThreshold 0.001 --doSystematics --doMCStatUncertainty --output Datacard_<variable>
+python3 RunYields.py --inputWSDirMap 2022preEE=../input_output_<variable>_2022preEE/ws_signal,2022postEE=../input_output_<variable>_2022postEE/ws_signal --cats auto --procs auto --doSystematics --batch local --ext earlyAnalysis_<variable> --sigModelWSDir ./Models_<variable>/signal --sigModelExt packaged_<variable> --bkgModelWSDir ./Models_<variable>/background --mergeYears --skipZeroes --ignore-warnings
+python3 makeDatacard.py --years 2022preEE,2022postEE --ext earlyAnalysis_<variable> --prune --pruneThreshold 0.001 --doSystematics --doMCStatUncertainty --output Datacard_<variable>
 ```
 
 Note, run `--ignore-warnings` only in case of sparse bins with no out-of-fiducial phase space events.
@@ -79,7 +79,7 @@ Note, run `--ignore-warnings` only in case of sparse bins with no out-of-fiducia
 Some of the nuisances (in particular the shape nuisances) can be heavily one-sided. In these cases, the nuisance in that bin has to be symmetrized in order to avoid problems with the fit. For that, call:
 
 ```bash
-python cleanDatacard.py -d Datacard_<variable>.txt -f 10000 --symmetrizeNuisance CMS_hgg_SigmaEOverEShift,CMS_hgg_scale_0_shape,CMS_hgg_scale_1_shape,CMS_hgg_scale_3_shape
+python3 cleanDatacard.py -d Datacard_<variable>.txt -f 10000 --symmetrizeNuisance CMS_hgg_SigmaEOverEShift,CMS_hgg_scale_0_shape,CMS_hgg_scale_1_shape,CMS_hgg_scale_3_shape
 
 mv Datacard_<variable>.txt Datacard_<variable>_unsymmetrized.txt
 mv Datacard_<variable>_cleaned.txt Datacard_<variable>.txt
@@ -100,7 +100,7 @@ Note that variations of nuisances in bins with less than 100 events have been de
 To create the workspace for the respective variables run in the main directory: 
 
 ```bash
-python RunText2Workspace.py --mode differential_<variable> --common_opts "-m 125.38 higgsMassRange=122,128" --batch local --ext <variable>
+python3 RunText2Workspace.py --mode differential_<variable> --common_opts "-m 125.38 higgsMassRange=122,128" --batch local --ext <variable>
 ```
 
 which will create `Datacard_<variable>.root`.
@@ -133,17 +133,17 @@ Finally run:
 ```
 To get the impact plots in `./runFits_<variable>/impact`.
 
-### Hesse
-To compute the correlation matrices run in the main directory:
+### Correlation and covariance matrices
+To compute the correlation and the covariance matrices run in the main directory:
 ```bash
-./runHesse.sh <variable>
+./runCorrCov.sh <variable>
 ```
 
 After the script is done, execute:
 ```bash
 cd ../Plots
-python makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode differential_<variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots
-python makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode differential_<variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots --doCov
+python3 makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode differential_<variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots
+python3 makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode differential_<variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots --doCov
 ```
 The correlation and covariance matrices are then located in `../Combine/runFits_<variable>/hesse/Plots`.
 
@@ -177,7 +177,7 @@ Finally run:
 To get the impact plots in `./runFits_<variable>/impact_unblinded`.
 
 ```bash
-python ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
+python3 ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
 plotImpacts.py -i impacts_corrected_dropBkgModelParams.json -o impacts_unblinded --blind
 ```
 
@@ -274,3 +274,8 @@ To extract the p-value to compare against the Standard Model run:
 ./runPValues.sh <variable>
 ```
 
+Finally, to get the unblinded correlation and covariance matrices, run:
+
+```bash
+./runCorrCov_unblinded.sh <variable>
+```
