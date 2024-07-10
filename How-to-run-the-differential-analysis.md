@@ -58,8 +58,8 @@ python3 RunSignalScripts.py --inputConfig config/config_2022postEE_<variable>.py
 
 Run the final step of the signal modelling itself:
 ```bash
-python3 RunSignalScripts.py --inputConfig config/config_2022preEE_<variable>.py --mode signalFit --modeOpts "--doPlots"
-python3 RunSignalScripts.py --inputConfig config/config_2022postEE_<variable>.py --mode signalFit --modeOpts "--doPlots"
+python3 RunSignalScripts.py --inputConfig config/config_2022preEE_<variable>.py --mode signalFit --modeOpts "--doPlots --beamspotWidthData 3.2 --beamspotWidthMC 3.732"
+python3 RunSignalScripts.py --inputConfig config/config_2022postEE_<variable>.py --mode signalFit --modeOpts "--doPlots --beamspotWidthData 3.5 --beamspotWidthMC 3.732"
 ```
 Note that this might submit a lot of condor jobs (separately for process x category). You can avoid this by specifying `--groupSignalFitJobsByCat`, this will submit only process-inclusive job per category but this can take longer (obviously).
 
