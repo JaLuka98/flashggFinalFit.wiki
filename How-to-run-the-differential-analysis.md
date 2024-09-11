@@ -153,12 +153,6 @@ To compute the correlation and the covariance matrices run in the main directory
 ./runCorrCov.sh <variable>
 ```
 
-After the script is done, execute:
-```bash
-cd ../Plots
-python3 makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode <variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots
-python3 makeCorrMatrix.py --inputJson ./inputs_robustHesse.json --mode <variable> --input ../Combine/runFits_<variable>/hesse/robustHessefirstStep.root --output ../Combine/runFits_<variable>/hesse/Plots --doCov
-```
 The correlation and covariance matrices are then located in `../Combine/runFits_<variable>/hesse/Plots`.
 
 ---
