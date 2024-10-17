@@ -77,7 +77,7 @@ for <cat> in {best_resolution,medium_resolution,worst_resolution,all} to obtain 
 ## Datacard
 
 ```
-python3 RunYields.py --inputWSDirMap 2022preEE=../input_output_2022preEE/ws_signal,2022postEE=../input_output_2022postEE/ws_signal --cats auto --procs auto --doSystematics --batch local --ext earlyAnalysis --mergeYears --skipZeroes --skipsystWeightScheme accEff
+python3 RunYields.py --inputWSDirMap 2022preEE=../input_output_2022preEE/ws_signal,2022postEE=../input_output_2022postEE/ws_signal --cats auto --procs auto --doSystematics --batch local --ext earlyAnalysis --mergeYears --skipZeroes --systWeightScheme accEff
 python3 makeDatacard.py --years 2022preEE,2022postEE --ext earlyAnalysis --prune --pruneThreshold 0.001 --doSystematics --doMCStatUncertainty --skipCOWCorr
 ```
 
