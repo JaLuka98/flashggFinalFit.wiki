@@ -168,7 +168,7 @@ To run the unblinded impacts, instead of fitting an Asimov dataset, one should f
 
 ```
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --doInitialFit --robustFit 1 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 --cminApproxPreFitTolerance 0.01 --setParameters r=1.15
-combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --robustFit 1 --doFits --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 ---cminApproxPreFitTolerance 0.01 --stepSize 0.05 --setCrossingTolerance 0.00005 --setParameters r=1.158 --robustHesse 1
+combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH --robustFit 1 --doFits --parallel 24 --cminDefaultMinimizerStrategy 0 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 --cminApproxPreFitTolerance 0.01 --stepSize 0.05 --setCrossingTolerance 0.00005 --setParameters r=1.158 --robustHesse 1
 combineTool.py -M Impacts -d ../Datacard_mu_fiducial.root -m 125.38 --freezeParameters MH -o impacts.json
 python3 ../../Plots/correctImpacts.py --impactsJson impacts.json --frozenParam MH --dropBkgModelParams
 plotImpacts.py -i impacts_corrected_dropBkgModelParams.json -o impacts_unblinded --blind
@@ -271,7 +271,7 @@ Make new toys:
 ```
 python3 makeToys.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --nToys 1000 --POIs r --batch condor --queue workday
 ```
-Note: For this, you have to point to a postfit input ws file that you can either generate with the commands above for the unblinded POI or by running the best-fit point with finalfits commands: `python RunFits.py --inputJson inputs_bestfit.json --mode mu_fiducial --doObserved --batch condor`
+Note: For this, you have to point to a postfit input ws file that you can either generate with the commands above for the unblinded POI or by running the best-fit point with finalfits commands: `python3 RunFits.py --inputJson inputs_bestfit.json --mode mu_fiducial --doObserved --batch condor`
 
 To plot without bands but with postfit, run:
 
