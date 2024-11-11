@@ -263,7 +263,7 @@ combine -M MultiDimFit higgsCombine.observed_scan.with_syst.MultiDimFit.mH125.38
 plot1DScan.py higgsCombine.observed_scan.with_syst.MultiDimFit.mH125.38.root --others higgsCombine.observed_scan.with_syst.statonly.MultiDimFit.mH125.38.root:"Stat-only":2 -o r_statsyst_fixedMH_observed --POI r --breakdown syst,stat
 ```
 
-### Plot the fiducial scan
+#### Plot the fiducial scan
 
 Due to some instabilities, some manual tuning might be needed to achieve a smooth likelihood scan for the paper. For the paper HIG-23-014, the following is proven to work well. In the `Plots` directory, run:
 
