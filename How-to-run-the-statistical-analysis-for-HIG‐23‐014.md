@@ -263,6 +263,14 @@ combine -M MultiDimFit higgsCombineTEST.MultiDimFit.mH125.38.root -m 125.38 --cm
 plot1DScan.py higgsCombineTEST.MultiDimFit.mH125.38.root --others 'higgsCombineTest.MultiDimFit.mH125.38.root:stat-only:2' -o r_statsyst_fixedMH_observed --POI r --breakdown syst,stat
 ```
 
+```
+combine -M MultiDimFit Datacard_mu_fiducial.root -m 125.38 -n .observed_scan.with_syst --cminDefaultMinimizerStrategy=0 --algo grid --points 200 --rMin 0.7 --rMax 1.6 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH --floatOtherPOIs 1 --saveWorkspace --saveSpecifiedIndex pdfindex_best_resolution_2022_13TeV,pdfindex_medium_resolution_2022_13TeV,pdfindex_worst_resolution_2022_13TeV --cminApproxPreFitTolerance 0.01
+
+combine -M MultiDimFit higgsCombine.observed_scan.with_syst.MultiDimFit.mH125.38.root -m 125.38 --cminDefaultMinimizerStrategy=0 --algo grid --points 200 --rMin 0.7 --rMax 1.6 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH,allConstrainedNuisances --floatOtherPOIs 1 --snapshotName "MultiDimFit" -w w --cminApproxPreFitTolerance 0.01
+
+plot1DScan.py higgsCombine.observed_scan.with_syst.MultiDimFit.mH125.38.root --others 'higgsCombine.observed_scan.with_syst.MultiDimFit.mH125.38.root:stat-only:2' -o r_statsyst_fixedMH_observed --POI r --breakdown syst,stat
+```
+
 #### S+B unblinded plots
 
 Unblinded with toys (bands) and s+b fit:
