@@ -51,7 +51,7 @@ combine -M MultiDimFit Datacard_mu_fiducial.root -m 125.38 -n .observed_scan_fBr
 
 3) Freeze nuisance group
 ```
-combine -M MultiDimFit Datacard_mu_fiducial.root -m 125.38 -n .observed_scan_fBreakdown.freeze_photon-energy-scale-and-resolution --cminDefaultMinimizerStrategy=0 --algo grid --points 200 --rMin 0.7 --rMax 1.6 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH --freezeNuisanceGroups photon-energy-scale-and-resolution --floatOtherPOIs 1 --saveWorkspace --saveSpecifiedIndex pdfindex_best_resolution_2022_13TeV,pdfindex_medium_resolution_2022_13TeV,pdfindex_worst_resolution_2022_13TeV --cminApproxPreFitTolerance 0.01
+combine -M MultiDimFit higgsCombine.observed_scan_fBreakdown.with_syst.MultiDimFit.mH125.38.root --snapshotName MultiDimFit -m 125.38 -n .observed_scan_fBreakdown.freeze_photon-energy-scale-and-resolution --cminDefaultMinimizerStrategy=0 --algo grid --points 200 --rMin 0.7 --rMax 1.6 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH --freezeNuisanceGroups photon-energy-scale-and-resolution --floatOtherPOIs 1 --saveWorkspace --saveSpecifiedIndex pdfindex_best_resolution_2022_13TeV,pdfindex_medium_resolution_2022_13TeV,pdfindex_worst_resolution_2022_13TeV --cminApproxPreFitTolerance 0.01
 ```
 
 4) Plotting
