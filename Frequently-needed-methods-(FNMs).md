@@ -42,13 +42,19 @@ This is explained in https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/
 ```
 photon-energy-scale-and-resolution group = CMS_hgg_nuisance_ScaleEB_2022preEE CMS_hgg_nuisance_ScaleEE_2022preEE CMS_hgg_nuisance_ScaleEB_2022postEE CMS_hgg_nuisance_ScaleEE_2022postEE CMS_hgg_nuisance_Smearing_2022preEE CMS_hgg_nuisance_Smearing_2022postEE
 ```
-You can just put this at the end of the datacard.
+You can just put this at the end of the datacard. Then, convert the datacard into a workspace with `text2workspace.py`.
 
 2) Stat+syst (complete)
+```
 combine -M MultiDimFit Datacard_mu_fiducial.root -m 125.38 -n .observed_scan_fBreakdown.with_syst --cminDefaultMinimizerStrategy=0 --algo grid --points 200 --rMin 0.7 --rMax 1.6 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH --floatOtherPOIs 1 --saveWorkspace --saveSpecifiedIndex pdfindex_best_resolution_2022_13TeV,pdfindex_medium_resolution_2022_13TeV,pdfindex_worst_resolution_2022_13TeV --cminApproxPreFitTolerance 0.01
+```
 
 3) Freeze nuisance group
+```
 combine -M MultiDimFit Datacard_mu_fiducial.root -m 125.38 -n .observed_scan_fBreakdown.freeze_photon-energy-scale-and-resolution --cminDefaultMinimizerStrategy=0 --algo grid --points 200 --rMin 0.7 --rMax 1.6 --X-rtd MINIMIZER_freezeDisassociatedParams --X-rtd MINIMIZER_multiMin_hideConstants --X-rtd MINIMIZER_multiMin_maskConstraints --X-rtd MINIMIZER_multiMin_maskChannels=2 -P r --saveFitResult --freezeParameters MH --freezeNuisanceGroups photon-energy-scale-and-resolution --floatOtherPOIs 1 --saveWorkspace --saveSpecifiedIndex pdfindex_best_resolution_2022_13TeV,pdfindex_medium_resolution_2022_13TeV,pdfindex_worst_resolution_2022_13TeV --cminApproxPreFitTolerance 0.01
+```
 
 4) Plotting
+```
 plot1DScan.py higgsCombine.observed_scan_fBreakdown.with_syst.MultiDimFit.mH125.38.root --others 'higgsCombine.observed_scan_fBreakdown.freeze_photon-energy-scale-and-resolution.MultiDimFit.mH125.38.root:Freeze photon-energy-scale-and-resolution:2' -o r_statsyst_fixedMH_observed_fBreakdown --POI r --breakdown photon-energy-scale-and-resolution,syst
+```
