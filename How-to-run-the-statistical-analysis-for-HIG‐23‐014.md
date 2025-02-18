@@ -301,7 +301,11 @@ To plot with bands, run:
 python3 makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --saveToyYields --doSumCategories --doCatWeights --saveWeights
 ```
 
-Then, you can just load the saved yields whenever you want to do it again (see instructions in step 2).
+Then, you can just load the saved yields whenever you want to do it again (see instructions in step 2):
+
+```
+python3 makeSplusBModelPlot.py --inputWSFile ../Combine/runFits_mu_fiducial/higgsCombine_bestfit_syst_obs_r.MultiDimFit.mH125.38.root --loadSnapshot MultiDimFit --ext 2022_obs --cats all --doZeroes --ext 2022_obs --unblind --translateCats cats.json --doBands --doToyVeto --doSumCategories --doCatWeights --loadToyYields ./SplusBModels2022_obs/toyYields_CMS_hgg_mass.pkl
+```
 
 -----------
 Outdated
